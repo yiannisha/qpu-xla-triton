@@ -298,3 +298,13 @@ uv run python -m pytest -q tests/test_llama_cpp_ffn_breakdown.py \
 corrections. Unavailable submission-specific and anonymous-upload tasks remain
 unclaimed. Preparing these repository files is distinct from uploading an
 anonymous artifact or replacing a submitted manuscript.
+
+## 29 November: monitored-rail power and bounded thermal measurements
+
+The new [power/thermal report](experiment_logs/20261129-pmic-thermal/REPORT.md)
+and [protocol with reproduction commands](experiment_logs/20261129-pmic-thermal/METHOD.md)
+cover a separate sustained-load campaign using the corrected November native
+build. These are uncalibrated PMIC output-rail estimates, not whole-board/input
+power. Do not infer energy savings from latency improvements. Preserve raw
+sensor/dispatch records, logger perturbation, unmet plateau criteria and the
+single-pair status of the supplemental M=257 check.

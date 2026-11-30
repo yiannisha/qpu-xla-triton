@@ -1,0 +1,2400 @@
+{
+  "git_head": "f9fc301ba64548601d31cc763068024c8a68e9e9",
+  "python": "3.13.5 (main, Jun 25 2025, 18:55:22) [GCC 14.2.0]",
+  "platform": "Linux-6.12.75+rpt-rpi-2712-aarch64-with-glibc2.41",
+  "identity": {
+    "model": "e531007218dfab990486a5de7676a6932d6ea8dea233d1f698d7c21cf8a16889",
+    "plugin": "b4f9ae9d3989b12906cad0aeb5aee0e110ebbd3636fe5d19f67271f8537c1130",
+    "server": "9a5a99616397b7a88d623abf23a5210201dd944562ac56f29d0b4abac44e8a36"
+  },
+  "source_final": {
+    "scripts/pmic_thermal.py": "9f3974bef4d86bc755a7317e18a843a84c13fab4e591e9e60a9b535bfc6389d6",
+    "scripts/run_llama_pmic_thermal.py": "3a48507b0213f6a737940beaafa071df16e33e5b4818dd3a86c8af5fc287e228",
+    "scripts/summarize_pmic_thermal.py": "6c81f53426ff6e431ef13bf5a816cbdfe81eee08af304617a3c6d4ee0f6626cd",
+    "tests/test_pmic_thermal.py": "7c1c0ca358d367c04412134215e67e06e07012d2502136acd49a8e50ef9a9846",
+    "scripts/run_rebuttal_diagnostics.py": "f6453f87cc3907c7f24c74a92adc85d27608b2489ec8bf5702de0ecdbd7fd3d8"
+  },
+  "measured_source_snapshots": "source-pilot, source-primary, source-supplemental match the respective execution records; source-final adds reporting/formatting and tests",
+  "campaigns": {
+    "pilot": {
+      "started_utc": "2026-11-29T07:16:05+00:00",
+      "finished_utc": "2026-11-29T07:20:46+00:00",
+      "configuration": {
+        "idle_seconds": 30,
+        "integration": "/home/yiannis/side/py-videocore7/build/artifact-native-safe/llama-qpu-runtime",
+        "interval": 0.5,
+        "measure_seconds": 300,
+        "model": "/home/yiannis/side/models/gemma-4-E2B-qat-it-GGUF/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf",
+        "output": "/home/yiannis/side/py-videocore7/benchmark_runs/20261129-pmic-thermal/pilot",
+        "pairs": 3,
+        "pilot_only": true,
+        "plugin": "/home/yiannis/side/py-videocore7/build/artifact-native-safe/llama-qpu-runtime/libggml-qpu-inline.so",
+        "server": "/home/yiannis/side/py-videocore7/build/artifact-llama-clean/build/bin/llama-server",
+        "skip_pilot": false,
+        "skip_preflight": false,
+        "warmup_seconds": 120
+      }
+    },
+    "sustained": {
+      "started_utc": "2026-11-29T07:21:53+00:00",
+      "finished_utc": "2026-11-29T08:09:47+00:00",
+      "configuration": {
+        "idle_seconds": 30.0,
+        "integration": "/home/yiannis/side/py-videocore7/build/artifact-native-safe/llama-qpu-runtime",
+        "interval": 0.5,
+        "measure_seconds": 300.0,
+        "model": "/home/yiannis/side/models/gemma-4-E2B-qat-it-GGUF/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf",
+        "output": "/home/yiannis/side/py-videocore7/benchmark_runs/20261129-pmic-thermal/sustained",
+        "pairs": 3,
+        "pilot_only": false,
+        "pilot_record": "benchmark_runs/20261129-pmic-thermal/pilot/campaign.json",
+        "plugin": "/home/yiannis/side/py-videocore7/build/artifact-native-safe/llama-qpu-runtime/libggml-qpu-inline.so",
+        "server": "/home/yiannis/side/py-videocore7/build/artifact-llama-clean/build/bin/llama-server",
+        "skip_pilot": true,
+        "skip_preflight": true,
+        "warmup_seconds": 120.0
+      }
+    },
+    "sustained-m257": {
+      "started_utc": "2026-11-29T08:10:31+00:00",
+      "finished_utc": "2026-11-29T08:26:25+00:00",
+      "configuration": {
+        "idle_seconds": 30.0,
+        "integration": "/home/yiannis/side/py-videocore7/build/artifact-native-safe/llama-qpu-runtime",
+        "interval": 0.5,
+        "measure_seconds": 300.0,
+        "model": "/home/yiannis/side/models/gemma-4-E2B-qat-it-GGUF/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf",
+        "output": "/home/yiannis/side/py-videocore7/benchmark_runs/20261129-pmic-thermal/sustained-m257",
+        "pairs": 1,
+        "pilot_only": false,
+        "pilot_record": "benchmark_runs/20261129-pmic-thermal/pilot/campaign.json",
+        "plugin": "/home/yiannis/side/py-videocore7/build/artifact-native-safe/llama-qpu-runtime/libggml-qpu-inline.so",
+        "server": "/home/yiannis/side/py-videocore7/build/artifact-llama-clean/build/bin/llama-server",
+        "skip_pilot": true,
+        "skip_preflight": true,
+        "suffix_tokens": 256,
+        "warmup_seconds": 120.0
+      }
+    }
+  },
+  "controls": {
+    "pilot-control": {
+      "command": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/run_llama_pmic_thermal.py",
+        "--server",
+        "build/artifact-llama-clean/build/bin/llama-server",
+        "--plugin",
+        "build/artifact-native-safe/llama-qpu-runtime/libggml-qpu-inline.so",
+        "--integration",
+        "build/artifact-native-safe/llama-qpu-runtime",
+        "--model",
+        "/home/yiannis/side/models/gemma-4-E2B-qat-it-GGUF/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf",
+        "--output",
+        "benchmark_runs/20261129-pmic-thermal/pilot",
+        "--pilot-only"
+      ],
+      "completed": true,
+      "environment_after": {
+        "captured_utc": "2026-11-29T07:20:47+00:00",
+        "commands": {
+          "accelerator_workloads": {
+            "command": [
+              "pgrep",
+              "-af",
+              "llama-(server|bench|perplexity)|qpu-model-quality|qpu_.*(bench|smoke)|record_smolvla|smolvla.*(benchmark|quality|replay)"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:20:47+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:20:47+00:00",
+            "stderr": "",
+            "stdout": "",
+            "stdout_unfiltered": "1301901 /bin/bash -c mkdir -p benchmark_runs/20261129-pmic-thermal .venv/bin/python -u scripts/run_rebuttal_diagnostics.py --output benchmark_runs/20261129-pmic-thermal/pilot-control --timeout 1200 -- .venv/bin/python -u scripts/run_llama_pmic_thermal.py --server build/artifact-llama-clean/build/bin/llama-server --plugin build/artifact-native-safe/llama-qpu-runtime/libggml-qpu-inline.so --integration build/artifact-native-safe/llama-qpu-runtime --model /home/yiannis/side/models/gemma-4-E2B-qat-it-GGUF/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf --output benchmark_runs/20261129-pmic-thermal/pilot --pilot-only > benchmark_runs/20261129-pmic-thermal/pilot.log 2>&1\n1301903 .venv/bin/python -u scripts/run_rebuttal_diagnostics.py --output benchmark_runs/20261129-pmic-thermal/pilot-control --timeout 1200 -- .venv/bin/python -u scripts/run_llama_pmic_thermal.py --server build/artifact-llama-clean/build/bin/llama-server --plugin build/artifact-native-safe/llama-qpu-runtime/libggml-qpu-inline.so --integration build/artifact-native-safe/llama-qpu-runtime --model /home/yiannis/side/models/gemma-4-E2B-qat-it-GGUF/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf --output benchmark_runs/20261129-pmic-thermal/pilot --pilot-only\n"
+          },
+          "cpu_clock": {
+            "command": [
+              "vcgencmd",
+              "measure_clock",
+              "arm"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:20:47+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:20:47+00:00",
+            "stderr": "",
+            "stdout": "frequency(0)=2300019712\n"
+          },
+          "firmware": {
+            "command": [
+              "vcgencmd",
+              "version"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:20:47+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:20:47+00:00",
+            "stderr": "",
+            "stdout": "2026/01/21 13:38:47 \nCopyright (c) 2012 Broadcom\nversion ab8a9dde (release) (embedded)\n"
+          },
+          "kernel": {
+            "command": [
+              "uname",
+              "-a"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:20:47+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:20:47+00:00",
+            "stderr": "",
+            "stdout": "Linux yiannis 6.12.75+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.75-1+rpt1 (2026-03-11) aarch64 GNU/Linux\n"
+          },
+          "llama_servers": {
+            "command": [
+              "pgrep",
+              "-a",
+              "-x",
+              "llama-server"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:20:47+00:00",
+            "returncode": 1,
+            "started_utc": "2026-11-29T07:20:47+00:00",
+            "stderr": "",
+            "stdout": "",
+            "stdout_unfiltered": ""
+          },
+          "lscpu": {
+            "command": [
+              "lscpu"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:20:47+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:20:47+00:00",
+            "stderr": "",
+            "stdout": "Architecture:                            aarch64\nCPU op-mode(s):                          32-bit, 64-bit\nByte Order:                              Little Endian\nCPU(s):                                  4\nOn-line CPU(s) list:                     0-3\nVendor ID:                               ARM\nModel name:                              Cortex-A76\nModel:                                   1\nThread(s) per core:                      1\nCore(s) per cluster:                     4\nSocket(s):                               -\nCluster(s):                              1\nStepping:                                r4p1\nCPU(s) scaling MHz:                      96%\nCPU max MHz:                             2400.0000\nCPU min MHz:                             1500.0000\nBogoMIPS:                                108.00\nFlags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp\nL1d cache:                               256 KiB (4 instances)\nL1i cache:                               256 KiB (4 instances)\nL2 cache:                                2 MiB (4 instances)\nL3 cache:                                2 MiB (1 instance)\nNUMA node(s):                            8\nNUMA node0 CPU(s):                       0-3\nNUMA node1 CPU(s):                       0-3\nNUMA node2 CPU(s):                       0-3\nNUMA node3 CPU(s):                       0-3\nNUMA node4 CPU(s):                       0-3\nNUMA node5 CPU(s):                       0-3\nNUMA node6 CPU(s):                       0-3\nNUMA node7 CPU(s):                       0-3\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; CSV2, BHB\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n"
+          },
+          "memory": {
+            "command": [
+              "free",
+              "--bytes"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:20:47+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:20:47+00:00",
+            "stderr": "",
+            "stdout": "               total        used        free      shared  buff/cache   available\nMem:      8450408448  1039695872  2381332480   194674688  5315575808  7410712576\nSwap:     2147467264           0  2147467264\n"
+          },
+          "process_affinity": {
+            "command": [
+              "taskset",
+              "--pid",
+              "--cpu-list",
+              "1301903"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:20:47+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:20:47+00:00",
+            "stderr": "",
+            "stdout": "pid 1301903's current affinity list: 0-3\n"
+          },
+          "swap": {
+            "command": [
+              "swapon",
+              "--show",
+              "--bytes",
+              "--output-all"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:20:47+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:20:47+00:00",
+            "stderr": "",
+            "stdout": "NAME       TYPE            SIZE USED PRIO UUID LABEL\n/dev/zram0 partition 2147467264    0  100      \n"
+          },
+          "swap_configuration": {
+            "command": [
+              "swapon",
+              "--show=NAME,TYPE,SIZE,PRIO",
+              "--bytes",
+              "--noheadings"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:20:47+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:20:47+00:00",
+            "stderr": "",
+            "stdout": "/dev/zram0 partition 2147467264 100\n"
+          },
+          "swap_used_bytes": {
+            "command": [
+              "swapon",
+              "--show=USED",
+              "--bytes",
+              "--noheadings"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:20:47+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:20:47+00:00",
+            "stderr": "",
+            "stdout": "0\n"
+          },
+          "system_load": {
+            "command": [
+              "uptime"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:20:47+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:20:47+00:00",
+            "stderr": "",
+            "stdout": " 02:20:47 up 8 days,  7:45,  4 users,  load average: 3.27, 2.03, 0.91\n"
+          },
+          "temperature": {
+            "command": [
+              "vcgencmd",
+              "measure_temp"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:20:47+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:20:47+00:00",
+            "stderr": "",
+            "stdout": "temp=66.4'C\n"
+          },
+          "throttling": {
+            "command": [
+              "vcgencmd",
+              "get_throttled"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:20:47+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:20:47+00:00",
+            "stderr": "",
+            "stdout": "throttled=0x0\n"
+          },
+          "v3d_clock": {
+            "command": [
+              "vcgencmd",
+              "measure_clock",
+              "v3d"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:20:47+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:20:47+00:00",
+            "stderr": "",
+            "stdout": "frequency(0)=806677760\n"
+          },
+          "vmstat": {
+            "command": [
+              "cat",
+              "/proc/vmstat"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:20:47+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:20:47+00:00",
+            "stderr": "",
+            "stdout": "nr_free_pages 145394\nnr_zone_inactive_anon 0\nnr_zone_active_anon 37515\nnr_zone_inactive_file 243766\nnr_zone_active_file 60020\nnr_zone_unevictable 646\nnr_zone_write_pending 59\nnr_mlock 0\nnr_bounce 0\nnr_zspages 3\nnr_free_cma 53\nnuma_hit 312926779\nnuma_miss 66\nnuma_foreign 66\nnuma_interleave 311703678\nnuma_local 41021525\nnuma_other 271905321\nnr_inactive_anon 0\nnr_active_anon 37515\nnr_inactive_file 243766\nnr_active_file 60020\nnr_unevictable 646\nnr_slab_reclaimable 8808\nnr_slab_unreclaimable 3547\nnr_isolated_anon 0\nnr_isolated_file 0\nworkingset_nodes 10\nworkingset_refault_anon 0\nworkingset_refault_file 2\nworkingset_activate_anon 0\nworkingset_activate_file 2\nworkingset_restore_anon 0\nworkingset_restore_file 1\nworkingset_nodereclaim 0\nnr_anon_pages 26292\nnr_mapped 31192\nnr_file_pages 315630\nnr_dirty 59\nnr_writeback 0\nnr_writeback_temp 0\nnr_shmem 11880\nnr_shmem_hugepages 0\nnr_shmem_pmdmapped 0\nnr_file_hugepages 0\nnr_file_pmdmapped 0\nnr_anon_transparent_hugepages 0\nnr_vmscan_write 0\nnr_vmscan_immediate_reclaim 0\nnr_dirtied 183776\nnr_written 179051\nnr_throttled_written 0\nnr_kernel_misc_reclaimable 0\nnr_foll_pin_acquired 22\nnr_foll_pin_released 22\nnr_kernel_stack 6512\nnr_page_table_pages 744\nnr_sec_page_table_pages 9\nnr_iommu_pages 9\nnr_swapcached 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\nnr_dirty_threshold 89405\nnr_dirty_background_threshold 44702\nnr_memmap_pages 0\nnr_memmap_boot_pages 2048\npgpgin 4277282\npgpgout 2747073\npswpin 0\npswpout 0\npgalloc_dma 155812818\npgalloc_dma32 0\npgalloc_normal 157136003\npgalloc_movable 0\nallocstall_dma 0\nallocstall_dma32 0\nallocstall_normal 0\nallocstall_movable 0\npgskip_dma 0\npgskip_dma32 0\npgskip_normal 0\npgskip_movable 0\npgfree 313156829\npgactivate 203\npgdeactivate 0\npglazyfree 0\npgfault 918996426\npgmajfault 5686\npglazyfreed 0\npgrefill 12558\npgreuse 13874273\npgsteal_kswapd 6550\npgsteal_direct 0\npgsteal_khugepaged 0\npgscan_kswapd 6848\npgscan_direct 0\npgscan_khugepaged 0\npgscan_direct_throttle 0\npgscan_anon 0\npgscan_file 6848\npgsteal_anon 0\npgsteal_file 6550\nzone_reclaim_success 0\nzone_reclaim_failed 0\npginodesteal 0\nslabs_scanned 30208\nkswapd_inodesteal 1\nkswapd_low_wmark_hit_quickly 3\nkswapd_high_wmark_hit_quickly 1\npageoutrun 17\npgrotated 1\ndrop_pagecache 0\ndrop_slab 0\noom_kill 0\npgmigrate_success 47535\npgmigrate_fail 8240\nthp_migration_success 0\nthp_migration_fail 0\nthp_migration_split 0\ncompact_migrate_scanned 142287\ncompact_free_scanned 444833\ncompact_isolated 119465\ncompact_stall 0\ncompact_fail 0\ncompact_success 0\ncompact_daemon_wake 5\ncompact_daemon_migrate_scanned 142287\ncompact_daemon_free_scanned 444833\ncma_alloc_success 9\ncma_alloc_fail 0\nunevictable_pgs_culled 31911\nunevictable_pgs_scanned 27563\nunevictable_pgs_rescued 27571\nunevictable_pgs_mlocked 8\nunevictable_pgs_munlocked 8\nunevictable_pgs_cleared 0\nunevictable_pgs_stranded 0\nswap_ra 0\nswap_ra_hit 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nnr_unstable 0\n"
+          },
+          "zram": {
+            "command": [
+              "zramctl",
+              "--output-all",
+              "--bytes"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:20:47+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:20:47+00:00",
+            "stderr": "",
+            "stdout": "NAME         DISKSIZE  DATA COMPR ALGORITHM STREAMS ZERO-PAGES TOTAL MEM-LIMIT MEM-USED MIGRATED COMP-RATIO MOUNTPOINT\n/dev/zram0 2147483648 16384    69 zstd            4          0 49152         0    49152        0     0.3333 [SWAP]\n"
+          }
+        },
+        "cpu_frequency": [
+          {
+            "current_khz": "2400000",
+            "governor": "ondemand",
+            "maximum_khz": "2400000",
+            "minimum_khz": "1500000",
+            "policy": "policy0"
+          }
+        ],
+        "machine": "aarch64",
+        "platform": "Linux-6.12.75+rpt-rpi-2712-aarch64-with-glibc2.41",
+        "thermal_zones": [
+          {
+            "millidegrees_c": 66650,
+            "type": "cpu-thermal",
+            "zone": "thermal_zone0"
+          }
+        ]
+      },
+      "environment_before": {
+        "captured_utc": "2026-11-29T07:16:05+00:00",
+        "commands": {
+          "accelerator_workloads": {
+            "command": [
+              "pgrep",
+              "-af",
+              "llama-(server|bench|perplexity)|qpu-model-quality|qpu_.*(bench|smoke)|record_smolvla|smolvla.*(benchmark|quality|replay)"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:05+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:05+00:00",
+            "stderr": "",
+            "stdout": "",
+            "stdout_unfiltered": "1301901 /bin/bash -c mkdir -p benchmark_runs/20261129-pmic-thermal .venv/bin/python -u scripts/run_rebuttal_diagnostics.py --output benchmark_runs/20261129-pmic-thermal/pilot-control --timeout 1200 -- .venv/bin/python -u scripts/run_llama_pmic_thermal.py --server build/artifact-llama-clean/build/bin/llama-server --plugin build/artifact-native-safe/llama-qpu-runtime/libggml-qpu-inline.so --integration build/artifact-native-safe/llama-qpu-runtime --model /home/yiannis/side/models/gemma-4-E2B-qat-it-GGUF/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf --output benchmark_runs/20261129-pmic-thermal/pilot --pilot-only > benchmark_runs/20261129-pmic-thermal/pilot.log 2>&1\n1301903 .venv/bin/python -u scripts/run_rebuttal_diagnostics.py --output benchmark_runs/20261129-pmic-thermal/pilot-control --timeout 1200 -- .venv/bin/python -u scripts/run_llama_pmic_thermal.py --server build/artifact-llama-clean/build/bin/llama-server --plugin build/artifact-native-safe/llama-qpu-runtime/libggml-qpu-inline.so --integration build/artifact-native-safe/llama-qpu-runtime --model /home/yiannis/side/models/gemma-4-E2B-qat-it-GGUF/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf --output benchmark_runs/20261129-pmic-thermal/pilot --pilot-only\n"
+          },
+          "cpu_clock": {
+            "command": [
+              "vcgencmd",
+              "measure_clock",
+              "arm"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:05+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:05+00:00",
+            "stderr": "",
+            "stdout": "frequency(0)=2400030464\n"
+          },
+          "firmware": {
+            "command": [
+              "vcgencmd",
+              "version"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:05+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:05+00:00",
+            "stderr": "",
+            "stdout": "2026/01/21 13:38:47 \nCopyright (c) 2012 Broadcom\nversion ab8a9dde (release) (embedded)\n"
+          },
+          "kernel": {
+            "command": [
+              "uname",
+              "-a"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:05+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:05+00:00",
+            "stderr": "",
+            "stdout": "Linux yiannis 6.12.75+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.75-1+rpt1 (2026-03-11) aarch64 GNU/Linux\n"
+          },
+          "llama_servers": {
+            "command": [
+              "pgrep",
+              "-a",
+              "-x",
+              "llama-server"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:05+00:00",
+            "returncode": 1,
+            "started_utc": "2026-11-29T07:16:05+00:00",
+            "stderr": "",
+            "stdout": "",
+            "stdout_unfiltered": ""
+          },
+          "lscpu": {
+            "command": [
+              "lscpu"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:05+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:05+00:00",
+            "stderr": "",
+            "stdout": "Architecture:                            aarch64\nCPU op-mode(s):                          32-bit, 64-bit\nByte Order:                              Little Endian\nCPU(s):                                  4\nOn-line CPU(s) list:                     0-3\nVendor ID:                               ARM\nModel name:                              Cortex-A76\nModel:                                   1\nThread(s) per core:                      1\nCore(s) per cluster:                     4\nSocket(s):                               -\nCluster(s):                              1\nStepping:                                r4p1\nCPU(s) scaling MHz:                      100%\nCPU max MHz:                             2400.0000\nCPU min MHz:                             1500.0000\nBogoMIPS:                                108.00\nFlags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp\nL1d cache:                               256 KiB (4 instances)\nL1i cache:                               256 KiB (4 instances)\nL2 cache:                                2 MiB (4 instances)\nL3 cache:                                2 MiB (1 instance)\nNUMA node(s):                            8\nNUMA node0 CPU(s):                       0-3\nNUMA node1 CPU(s):                       0-3\nNUMA node2 CPU(s):                       0-3\nNUMA node3 CPU(s):                       0-3\nNUMA node4 CPU(s):                       0-3\nNUMA node5 CPU(s):                       0-3\nNUMA node6 CPU(s):                       0-3\nNUMA node7 CPU(s):                       0-3\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; CSV2, BHB\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n"
+          },
+          "memory": {
+            "command": [
+              "free",
+              "--bytes"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:05+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:05+00:00",
+            "stderr": "",
+            "stdout": "               total        used        free      shared  buff/cache   available\nMem:      8450408448   945897472  5006721024   186040320  2775351296  7504510976\nSwap:              0           0           0\n"
+          },
+          "process_affinity": {
+            "command": [
+              "taskset",
+              "--pid",
+              "--cpu-list",
+              "1301903"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:05+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:05+00:00",
+            "stderr": "",
+            "stdout": "pid 1301903's current affinity list: 0-3\n"
+          },
+          "swap": {
+            "command": [
+              "swapon",
+              "--show",
+              "--bytes",
+              "--output-all"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:05+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:05+00:00",
+            "stderr": "",
+            "stdout": ""
+          },
+          "swap_configuration": {
+            "command": [
+              "swapon",
+              "--show=NAME,TYPE,SIZE,PRIO",
+              "--bytes",
+              "--noheadings"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:05+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:05+00:00",
+            "stderr": "",
+            "stdout": ""
+          },
+          "swap_used_bytes": {
+            "command": [
+              "swapon",
+              "--show=USED",
+              "--bytes",
+              "--noheadings"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:05+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:05+00:00",
+            "stderr": "",
+            "stdout": ""
+          },
+          "system_load": {
+            "command": [
+              "uptime"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:05+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:05+00:00",
+            "stderr": "",
+            "stdout": " 02:16:05 up 8 days,  7:40,  4 users,  load average: 0.20, 0.17, 0.11\n"
+          },
+          "temperature": {
+            "command": [
+              "vcgencmd",
+              "measure_temp"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:05+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:05+00:00",
+            "stderr": "",
+            "stdout": "temp=51.6'C\n"
+          },
+          "throttling": {
+            "command": [
+              "vcgencmd",
+              "get_throttled"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:05+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:05+00:00",
+            "stderr": "",
+            "stdout": "throttled=0x0\n"
+          },
+          "v3d_clock": {
+            "command": [
+              "vcgencmd",
+              "measure_clock",
+              "v3d"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:05+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:05+00:00",
+            "stderr": "",
+            "stdout": "frequency(0)=960012800\n"
+          },
+          "vmstat": {
+            "command": [
+              "cat",
+              "/proc/vmstat"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:05+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:05+00:00",
+            "stderr": "",
+            "stdout": "nr_free_pages 305586\nnr_zone_inactive_anon 0\nnr_zone_active_anon 36779\nnr_zone_inactive_file 102954\nnr_zone_active_file 46368\nnr_zone_unevictable 646\nnr_zone_write_pending 41\nnr_mlock 0\nnr_bounce 0\nnr_zspages 0\nnr_free_cma 3452\nnuma_hit 312237855\nnuma_miss 0\nnuma_foreign 0\nnuma_interleave 311015999\nnuma_local 40934352\nnuma_other 271303504\nnr_inactive_anon 0\nnr_active_anon 36779\nnr_inactive_file 102954\nnr_active_file 46368\nnr_unevictable 646\nnr_slab_reclaimable 8706\nnr_slab_unreclaimable 3446\nnr_isolated_anon 0\nnr_isolated_file 0\nworkingset_nodes 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\nnr_anon_pages 26114\nnr_mapped 31229\nnr_file_pages 160642\nnr_dirty 41\nnr_writeback 0\nnr_writeback_temp 0\nnr_shmem 11355\nnr_shmem_hugepages 0\nnr_shmem_pmdmapped 0\nnr_file_hugepages 0\nnr_file_pmdmapped 0\nnr_anon_transparent_hugepages 0\nnr_vmscan_write 0\nnr_vmscan_immediate_reclaim 0\nnr_dirtied 182262\nnr_written 177714\nnr_throttled_written 0\nnr_kernel_misc_reclaimable 0\nnr_foll_pin_acquired 22\nnr_foll_pin_released 22\nnr_kernel_stack 6496\nnr_page_table_pages 759\nnr_sec_page_table_pages 9\nnr_iommu_pages 9\nnr_swapcached 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\nnr_dirty_threshold 90550\nnr_dirty_background_threshold 45275\nnr_memmap_pages 0\nnr_memmap_boot_pages 2048\npgpgin 1702318\npgpgout 2730869\npswpin 0\npswpout 0\npgalloc_dma 155468684\npgalloc_dma32 0\npgalloc_normal 156790990\npgalloc_movable 0\nallocstall_dma 0\nallocstall_dma32 0\nallocstall_normal 0\nallocstall_movable 0\npgskip_dma 0\npgskip_dma32 0\npgskip_normal 0\npgskip_movable 0\npgfree 312573320\npgactivate 0\npgdeactivate 0\npglazyfree 0\npgfault 918094441\npgmajfault 5606\npglazyfreed 0\npgrefill 0\npgreuse 13864900\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_direct_throttle 0\npgscan_anon 0\npgscan_file 0\npgsteal_anon 0\npgsteal_file 0\nzone_reclaim_success 0\nzone_reclaim_failed 0\npginodesteal 0\nslabs_scanned 0\nkswapd_inodesteal 0\nkswapd_low_wmark_hit_quickly 0\nkswapd_high_wmark_hit_quickly 0\npageoutrun 0\npgrotated 1\ndrop_pagecache 0\ndrop_slab 0\noom_kill 0\npgmigrate_success 0\npgmigrate_fail 0\nthp_migration_success 0\nthp_migration_fail 0\nthp_migration_split 0\ncompact_migrate_scanned 0\ncompact_free_scanned 0\ncompact_isolated 3296\ncompact_stall 0\ncompact_fail 0\ncompact_success 0\ncompact_daemon_wake 0\ncompact_daemon_migrate_scanned 0\ncompact_daemon_free_scanned 0\ncma_alloc_success 9\ncma_alloc_fail 0\nunevictable_pgs_culled 6579\nunevictable_pgs_scanned 2231\nunevictable_pgs_rescued 2239\nunevictable_pgs_mlocked 8\nunevictable_pgs_munlocked 8\nunevictable_pgs_cleared 0\nunevictable_pgs_stranded 0\nswap_ra 0\nswap_ra_hit 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nnr_unstable 0\n"
+          },
+          "zram": {
+            "command": [
+              "zramctl",
+              "--output-all",
+              "--bytes"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:05+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:05+00:00",
+            "stderr": "",
+            "stdout": "NAME         DISKSIZE DATA COMPR ALGORITHM STREAMS ZERO-PAGES TOTAL MEM-LIMIT MEM-USED MIGRATED COMP-RATIO MOUNTPOINT\n/dev/zram0 2147483648    0     0 zstd            4          0     0         0        0        0        nan \n"
+          }
+        },
+        "cpu_frequency": [
+          {
+            "current_khz": "2400000",
+            "governor": "performance",
+            "maximum_khz": "2400000",
+            "minimum_khz": "1500000",
+            "policy": "policy0"
+          }
+        ],
+        "machine": "aarch64",
+        "platform": "Linux-6.12.75+rpt-rpi-2712-aarch64-with-glibc2.41",
+        "thermal_zones": [
+          {
+            "millidegrees_c": 50700,
+            "type": "cpu-thermal",
+            "zone": "thermal_zone0"
+          }
+        ]
+      },
+      "environment_original": {
+        "captured_utc": "2026-11-29T07:16:04+00:00",
+        "commands": {
+          "accelerator_workloads": {
+            "command": [
+              "pgrep",
+              "-af",
+              "llama-(server|bench|perplexity)|qpu-model-quality|qpu_.*(bench|smoke)|record_smolvla|smolvla.*(benchmark|quality|replay)"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:04+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:04+00:00",
+            "stderr": "",
+            "stdout": "",
+            "stdout_unfiltered": "1301901 /bin/bash -c mkdir -p benchmark_runs/20261129-pmic-thermal .venv/bin/python -u scripts/run_rebuttal_diagnostics.py --output benchmark_runs/20261129-pmic-thermal/pilot-control --timeout 1200 -- .venv/bin/python -u scripts/run_llama_pmic_thermal.py --server build/artifact-llama-clean/build/bin/llama-server --plugin build/artifact-native-safe/llama-qpu-runtime/libggml-qpu-inline.so --integration build/artifact-native-safe/llama-qpu-runtime --model /home/yiannis/side/models/gemma-4-E2B-qat-it-GGUF/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf --output benchmark_runs/20261129-pmic-thermal/pilot --pilot-only > benchmark_runs/20261129-pmic-thermal/pilot.log 2>&1\n1301903 .venv/bin/python -u scripts/run_rebuttal_diagnostics.py --output benchmark_runs/20261129-pmic-thermal/pilot-control --timeout 1200 -- .venv/bin/python -u scripts/run_llama_pmic_thermal.py --server build/artifact-llama-clean/build/bin/llama-server --plugin build/artifact-native-safe/llama-qpu-runtime/libggml-qpu-inline.so --integration build/artifact-native-safe/llama-qpu-runtime --model /home/yiannis/side/models/gemma-4-E2B-qat-it-GGUF/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf --output benchmark_runs/20261129-pmic-thermal/pilot --pilot-only\n"
+          },
+          "cpu_clock": {
+            "command": [
+              "vcgencmd",
+              "measure_clock",
+              "arm"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:04+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:04+00:00",
+            "stderr": "",
+            "stdout": "frequency(0)=2400023808\n"
+          },
+          "firmware": {
+            "command": [
+              "vcgencmd",
+              "version"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:04+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:04+00:00",
+            "stderr": "",
+            "stdout": "2026/01/21 13:38:47 \nCopyright (c) 2012 Broadcom\nversion ab8a9dde (release) (embedded)\n"
+          },
+          "kernel": {
+            "command": [
+              "uname",
+              "-a"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:04+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:04+00:00",
+            "stderr": "",
+            "stdout": "Linux yiannis 6.12.75+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.75-1+rpt1 (2026-03-11) aarch64 GNU/Linux\n"
+          },
+          "llama_servers": {
+            "command": [
+              "pgrep",
+              "-a",
+              "-x",
+              "llama-server"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:04+00:00",
+            "returncode": 1,
+            "started_utc": "2026-11-29T07:16:04+00:00",
+            "stderr": "",
+            "stdout": "",
+            "stdout_unfiltered": ""
+          },
+          "lscpu": {
+            "command": [
+              "lscpu"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:04+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:04+00:00",
+            "stderr": "",
+            "stdout": "Architecture:                            aarch64\nCPU op-mode(s):                          32-bit, 64-bit\nByte Order:                              Little Endian\nCPU(s):                                  4\nOn-line CPU(s) list:                     0-3\nVendor ID:                               ARM\nModel name:                              Cortex-A76\nModel:                                   1\nThread(s) per core:                      1\nCore(s) per cluster:                     4\nSocket(s):                               -\nCluster(s):                              1\nStepping:                                r4p1\nCPU(s) scaling MHz:                      100%\nCPU max MHz:                             2400.0000\nCPU min MHz:                             1500.0000\nBogoMIPS:                                108.00\nFlags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp\nL1d cache:                               256 KiB (4 instances)\nL1i cache:                               256 KiB (4 instances)\nL2 cache:                                2 MiB (4 instances)\nL3 cache:                                2 MiB (1 instance)\nNUMA node(s):                            8\nNUMA node0 CPU(s):                       0-3\nNUMA node1 CPU(s):                       0-3\nNUMA node2 CPU(s):                       0-3\nNUMA node3 CPU(s):                       0-3\nNUMA node4 CPU(s):                       0-3\nNUMA node5 CPU(s):                       0-3\nNUMA node6 CPU(s):                       0-3\nNUMA node7 CPU(s):                       0-3\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; CSV2, BHB\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n"
+          },
+          "memory": {
+            "command": [
+              "free",
+              "--bytes"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:04+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:04+00:00",
+            "stderr": "",
+            "stdout": "               total        used        free      shared  buff/cache   available\nMem:      8450408448   901791744  5051990016   186023936  2774204416  7548616704\nSwap:     2147467264           0  2147467264\n"
+          },
+          "process_affinity": {
+            "command": [
+              "taskset",
+              "--pid",
+              "--cpu-list",
+              "1301903"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:04+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:04+00:00",
+            "stderr": "",
+            "stdout": "pid 1301903's current affinity list: 0-3\n"
+          },
+          "swap": {
+            "command": [
+              "swapon",
+              "--show",
+              "--bytes",
+              "--output-all"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:04+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:04+00:00",
+            "stderr": "",
+            "stdout": "NAME       TYPE            SIZE USED PRIO UUID LABEL\n/dev/zram0 partition 2147467264    0  100      \n"
+          },
+          "swap_configuration": {
+            "command": [
+              "swapon",
+              "--show=NAME,TYPE,SIZE,PRIO",
+              "--bytes",
+              "--noheadings"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:04+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:04+00:00",
+            "stderr": "",
+            "stdout": "/dev/zram0 partition 2147467264 100\n"
+          },
+          "swap_used_bytes": {
+            "command": [
+              "swapon",
+              "--show=USED",
+              "--bytes",
+              "--noheadings"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:04+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:04+00:00",
+            "stderr": "",
+            "stdout": "0\n"
+          },
+          "system_load": {
+            "command": [
+              "uptime"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:04+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:04+00:00",
+            "stderr": "",
+            "stdout": " 02:16:04 up 8 days,  7:40,  4 users,  load average: 0.20, 0.17, 0.11\n"
+          },
+          "temperature": {
+            "command": [
+              "vcgencmd",
+              "measure_temp"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:04+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:04+00:00",
+            "stderr": "",
+            "stdout": "temp=51.0'C\n"
+          },
+          "throttling": {
+            "command": [
+              "vcgencmd",
+              "get_throttled"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:04+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:04+00:00",
+            "stderr": "",
+            "stdout": "throttled=0x0\n"
+          },
+          "v3d_clock": {
+            "command": [
+              "vcgencmd",
+              "measure_clock",
+              "v3d"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:04+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:04+00:00",
+            "stderr": "",
+            "stdout": "frequency(0)=960012800\n"
+          },
+          "vmstat": {
+            "command": [
+              "cat",
+              "/proc/vmstat"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:04+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:04+00:00",
+            "stderr": "",
+            "stdout": "nr_free_pages 308309\nnr_zone_inactive_anon 0\nnr_zone_active_anon 36656\nnr_zone_inactive_file 102986\nnr_zone_active_file 46329\nnr_zone_unevictable 646\nnr_zone_write_pending 36\nnr_mlock 0\nnr_bounce 0\nnr_zspages 3\nnr_free_cma 3452\nnuma_hit 312229299\nnuma_miss 0\nnuma_foreign 0\nnuma_interleave 311007586\nnuma_local 40933217\nnuma_other 271296083\nnr_inactive_anon 0\nnr_active_anon 36656\nnr_inactive_file 102986\nnr_active_file 46329\nnr_unevictable 646\nnr_slab_reclaimable 8689\nnr_slab_unreclaimable 3402\nnr_isolated_anon 0\nnr_isolated_file 0\nworkingset_nodes 0\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\nnr_anon_pages 26033\nnr_mapped 31117\nnr_file_pages 160635\nnr_dirty 36\nnr_writeback 0\nnr_writeback_temp 0\nnr_shmem 11354\nnr_shmem_hugepages 0\nnr_shmem_pmdmapped 0\nnr_file_hugepages 0\nnr_file_pmdmapped 0\nnr_anon_transparent_hugepages 0\nnr_vmscan_write 0\nnr_vmscan_immediate_reclaim 0\nnr_dirtied 182256\nnr_written 177713\nnr_throttled_written 0\nnr_kernel_misc_reclaimable 0\nnr_foll_pin_acquired 22\nnr_foll_pin_released 22\nnr_kernel_stack 6432\nnr_page_table_pages 714\nnr_sec_page_table_pages 9\nnr_iommu_pages 9\nnr_swapcached 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\nnr_dirty_threshold 91093\nnr_dirty_background_threshold 45546\nnr_memmap_pages 0\nnr_memmap_boot_pages 2048\npgpgin 1701366\npgpgout 2730869\npswpin 0\npswpout 0\npgalloc_dma 155464706\npgalloc_dma32 0\npgalloc_normal 156786380\npgalloc_movable 0\nallocstall_dma 0\nallocstall_dma32 0\nallocstall_normal 0\nallocstall_movable 0\npgskip_dma 0\npgskip_dma32 0\npgskip_normal 0\npgskip_movable 0\npgfree 312564540\npgactivate 0\npgdeactivate 0\npglazyfree 0\npgfault 918080205\npgmajfault 5604\npglazyfreed 0\npgrefill 0\npgreuse 13863692\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_direct_throttle 0\npgscan_anon 0\npgscan_file 0\npgsteal_anon 0\npgsteal_file 0\nzone_reclaim_success 0\nzone_reclaim_failed 0\npginodesteal 0\nslabs_scanned 0\nkswapd_inodesteal 0\nkswapd_low_wmark_hit_quickly 0\nkswapd_high_wmark_hit_quickly 0\npageoutrun 0\npgrotated 1\ndrop_pagecache 0\ndrop_slab 0\noom_kill 0\npgmigrate_success 0\npgmigrate_fail 0\nthp_migration_success 0\nthp_migration_fail 0\nthp_migration_split 0\ncompact_migrate_scanned 0\ncompact_free_scanned 0\ncompact_isolated 3296\ncompact_stall 0\ncompact_fail 0\ncompact_success 0\ncompact_daemon_wake 0\ncompact_daemon_migrate_scanned 0\ncompact_daemon_free_scanned 0\ncma_alloc_success 9\ncma_alloc_fail 0\nunevictable_pgs_culled 6579\nunevictable_pgs_scanned 2231\nunevictable_pgs_rescued 2239\nunevictable_pgs_mlocked 8\nunevictable_pgs_munlocked 8\nunevictable_pgs_cleared 0\nunevictable_pgs_stranded 0\nswap_ra 0\nswap_ra_hit 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nnr_unstable 0\n"
+          },
+          "zram": {
+            "command": [
+              "zramctl",
+              "--output-all",
+              "--bytes"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:16:04+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:16:04+00:00",
+            "stderr": "",
+            "stdout": "NAME         DISKSIZE  DATA COMPR ALGORITHM STREAMS ZERO-PAGES TOTAL MEM-LIMIT MEM-USED MIGRATED COMP-RATIO MOUNTPOINT\n/dev/zram0 2147483648 16384    69 zstd            4          0 49152         0    49152        0     0.3333 [SWAP]\n"
+          }
+        },
+        "cpu_frequency": [
+          {
+            "current_khz": "2400000",
+            "governor": "ondemand",
+            "maximum_khz": "2400000",
+            "minimum_khz": "1500000",
+            "policy": "policy0"
+          }
+        ],
+        "machine": "aarch64",
+        "platform": "Linux-6.12.75+rpt-rpi-2712-aarch64-with-glibc2.41",
+        "thermal_zones": [
+          {
+            "millidegrees_c": 50700,
+            "type": "cpu-thermal",
+            "zone": "thermal_zone0"
+          }
+        ]
+      },
+      "finished_utc": "2026-11-29T07:20:47+00:00",
+      "kernel_error_lines": [],
+      "mmu_logging": {
+        "during": "Y",
+        "original": "N",
+        "path": "/sys/module/v3d/parameters/debug_mmu",
+        "restored": true,
+        "verified": true
+      },
+      "result": {
+        "invalid_reason": null,
+        "kernel": "",
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "2026-11-29T07:17:08+00:00 mandatory numerical preflights\n2026-11-29T07:17:50+00:00 logger overhead pilot mode=cpu\n2026-11-29T07:19:20+00:00 logger overhead pilot mode=qpu\n",
+        "undervoltage_event_count": 0
+      },
+      "retained_for_latency": true,
+      "started_utc": "2026-11-29T07:16:04+00:00"
+    },
+    "sustained-control": {
+      "command": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/run_llama_pmic_thermal.py",
+        "--server",
+        "build/artifact-llama-clean/build/bin/llama-server",
+        "--plugin",
+        "build/artifact-native-safe/llama-qpu-runtime/libggml-qpu-inline.so",
+        "--integration",
+        "build/artifact-native-safe/llama-qpu-runtime",
+        "--model",
+        "/home/yiannis/side/models/gemma-4-E2B-qat-it-GGUF/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf",
+        "--output",
+        "benchmark_runs/20261129-pmic-thermal/sustained",
+        "--pairs",
+        "3",
+        "--warmup-seconds",
+        "120",
+        "--measure-seconds",
+        "300",
+        "--idle-seconds",
+        "30",
+        "--interval",
+        "0.5",
+        "--skip-preflight",
+        "--skip-pilot",
+        "--pilot-record",
+        "benchmark_runs/20261129-pmic-thermal/pilot/campaign.json"
+      ],
+      "completed": true,
+      "environment_after": {
+        "captured_utc": "2026-11-29T08:09:48+00:00",
+        "commands": {
+          "accelerator_workloads": {
+            "command": [
+              "pgrep",
+              "-af",
+              "llama-(server|bench|perplexity)|qpu-model-quality|qpu_.*(bench|smoke)|record_smolvla|smolvla.*(benchmark|quality|replay)"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:09:48+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:09:48+00:00",
+            "stderr": "",
+            "stdout": "",
+            "stdout_unfiltered": "1303439 /bin/bash -c .venv/bin/python -u scripts/run_rebuttal_diagnostics.py --output benchmark_runs/20261129-pmic-thermal/sustained-control --timeout 5400 -- .venv/bin/python -u scripts/run_llama_pmic_thermal.py --server build/artifact-llama-clean/build/bin/llama-server --plugin build/artifact-native-safe/llama-qpu-runtime/libggml-qpu-inline.so --integration build/artifact-native-safe/llama-qpu-runtime --model /home/yiannis/side/models/gemma-4-E2B-qat-it-GGUF/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf --output benchmark_runs/20261129-pmic-thermal/sustained --pairs 3 --warmup-seconds 120 --measure-seconds 300 --idle-seconds 30 --interval 0.5 --skip-preflight --skip-pilot --pilot-record benchmark_runs/20261129-pmic-thermal/pilot/campaign.json > benchmark_runs/20261129-pmic-thermal/sustained.log 2>&1\n1303440 .venv/bin/python -u scripts/run_rebuttal_diagnostics.py --output benchmark_runs/20261129-pmic-thermal/sustained-control --timeout 5400 -- .venv/bin/python -u scripts/run_llama_pmic_thermal.py --server build/artifact-llama-clean/build/bin/llama-server --plugin build/artifact-native-safe/llama-qpu-runtime/libggml-qpu-inline.so --integration build/artifact-native-safe/llama-qpu-runtime --model /home/yiannis/side/models/gemma-4-E2B-qat-it-GGUF/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf --output benchmark_runs/20261129-pmic-thermal/sustained --pairs 3 --warmup-seconds 120 --measure-seconds 300 --idle-seconds 30 --interval 0.5 --skip-preflight --skip-pilot --pilot-record benchmark_runs/20261129-pmic-thermal/pilot/campaign.json\n"
+          },
+          "cpu_clock": {
+            "command": [
+              "vcgencmd",
+              "measure_clock",
+              "arm"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:09:48+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:09:48+00:00",
+            "stderr": "",
+            "stdout": "frequency(0)=2000017152\n"
+          },
+          "firmware": {
+            "command": [
+              "vcgencmd",
+              "version"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:09:48+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:09:48+00:00",
+            "stderr": "",
+            "stdout": "2026/01/21 13:38:47 \nCopyright (c) 2012 Broadcom\nversion ab8a9dde (release) (embedded)\n"
+          },
+          "kernel": {
+            "command": [
+              "uname",
+              "-a"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:09:48+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:09:48+00:00",
+            "stderr": "",
+            "stdout": "Linux yiannis 6.12.75+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.75-1+rpt1 (2026-03-11) aarch64 GNU/Linux\n"
+          },
+          "llama_servers": {
+            "command": [
+              "pgrep",
+              "-a",
+              "-x",
+              "llama-server"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:09:48+00:00",
+            "returncode": 1,
+            "started_utc": "2026-11-29T08:09:48+00:00",
+            "stderr": "",
+            "stdout": "",
+            "stdout_unfiltered": ""
+          },
+          "lscpu": {
+            "command": [
+              "lscpu"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:09:48+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:09:48+00:00",
+            "stderr": "",
+            "stdout": "Architecture:                            aarch64\nCPU op-mode(s):                          32-bit, 64-bit\nByte Order:                              Little Endian\nCPU(s):                                  4\nOn-line CPU(s) list:                     0-3\nVendor ID:                               ARM\nModel name:                              Cortex-A76\nModel:                                   1\nThread(s) per core:                      1\nCore(s) per cluster:                     4\nSocket(s):                               -\nCluster(s):                              1\nStepping:                                r4p1\nCPU(s) scaling MHz:                      96%\nCPU max MHz:                             2400.0000\nCPU min MHz:                             1500.0000\nBogoMIPS:                                108.00\nFlags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp\nL1d cache:                               256 KiB (4 instances)\nL1i cache:                               256 KiB (4 instances)\nL2 cache:                                2 MiB (4 instances)\nL3 cache:                                2 MiB (1 instance)\nNUMA node(s):                            8\nNUMA node0 CPU(s):                       0-3\nNUMA node1 CPU(s):                       0-3\nNUMA node2 CPU(s):                       0-3\nNUMA node3 CPU(s):                       0-3\nNUMA node4 CPU(s):                       0-3\nNUMA node5 CPU(s):                       0-3\nNUMA node6 CPU(s):                       0-3\nNUMA node7 CPU(s):                       0-3\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; CSV2, BHB\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n"
+          },
+          "memory": {
+            "command": [
+              "free",
+              "--bytes"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:09:48+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:09:48+00:00",
+            "stderr": "",
+            "stdout": "               total        used        free      shared  buff/cache   available\nMem:      8450408448   980336640  2422013952   186023936  5325602816  7470071808\nSwap:     2147467264           0  2147467264\n"
+          },
+          "process_affinity": {
+            "command": [
+              "taskset",
+              "--pid",
+              "--cpu-list",
+              "1303440"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:09:48+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:09:48+00:00",
+            "stderr": "",
+            "stdout": "pid 1303440's current affinity list: 0-3\n"
+          },
+          "swap": {
+            "command": [
+              "swapon",
+              "--show",
+              "--bytes",
+              "--output-all"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:09:48+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:09:48+00:00",
+            "stderr": "",
+            "stdout": "NAME       TYPE            SIZE USED PRIO UUID LABEL\n/dev/zram0 partition 2147467264    0  100      \n"
+          },
+          "swap_configuration": {
+            "command": [
+              "swapon",
+              "--show=NAME,TYPE,SIZE,PRIO",
+              "--bytes",
+              "--noheadings"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:09:48+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:09:48+00:00",
+            "stderr": "",
+            "stdout": "/dev/zram0 partition 2147467264 100\n"
+          },
+          "swap_used_bytes": {
+            "command": [
+              "swapon",
+              "--show=USED",
+              "--bytes",
+              "--noheadings"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:09:48+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:09:48+00:00",
+            "stderr": "",
+            "stdout": "0\n"
+          },
+          "system_load": {
+            "command": [
+              "uptime"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:09:48+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:09:48+00:00",
+            "stderr": "",
+            "stdout": " 03:09:48 up 8 days,  8:34,  4 users,  load average: 4.73, 4.50, 4.12\n"
+          },
+          "temperature": {
+            "command": [
+              "vcgencmd",
+              "measure_temp"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:09:48+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:09:48+00:00",
+            "stderr": "",
+            "stdout": "temp=63.1'C\n"
+          },
+          "throttling": {
+            "command": [
+              "vcgencmd",
+              "get_throttled"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:09:48+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:09:48+00:00",
+            "stderr": "",
+            "stdout": "throttled=0x0\n"
+          },
+          "v3d_clock": {
+            "command": [
+              "vcgencmd",
+              "measure_clock",
+              "v3d"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:09:48+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:09:48+00:00",
+            "stderr": "",
+            "stdout": "frequency(0)=500007584\n"
+          },
+          "vmstat": {
+            "command": [
+              "cat",
+              "/proc/vmstat"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:09:48+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:09:48+00:00",
+            "stderr": "",
+            "stdout": "nr_free_pages 147828\nnr_zone_inactive_anon 487\nnr_zone_active_anon 35973\nnr_zone_inactive_file 230055\nnr_zone_active_file 74881\nnr_zone_unevictable 646\nnr_zone_write_pending 22\nnr_mlock 0\nnr_bounce 0\nnr_zspages 3\nnr_free_cma 35\nnuma_hit 315518231\nnuma_miss 71\nnuma_foreign 71\nnuma_interleave 314275897\nnuma_local 41351049\nnuma_other 274167254\nnr_inactive_anon 487\nnr_active_anon 35973\nnr_inactive_file 230055\nnr_active_file 74881\nnr_unevictable 646\nnr_slab_reclaimable 8794\nnr_slab_unreclaimable 3737\nnr_isolated_anon 0\nnr_isolated_file 0\nworkingset_nodes 17\nworkingset_refault_anon 0\nworkingset_refault_file 24\nworkingset_activate_anon 0\nworkingset_activate_file 24\nworkingset_restore_anon 0\nworkingset_restore_file 9\nworkingset_nodereclaim 0\nnr_anon_pages 25782\nnr_mapped 31020\nnr_file_pages 316255\nnr_dirty 22\nnr_writeback 0\nnr_writeback_temp 0\nnr_shmem 11354\nnr_shmem_hugepages 0\nnr_shmem_pmdmapped 0\nnr_file_hugepages 0\nnr_file_pmdmapped 0\nnr_anon_transparent_hugepages 0\nnr_vmscan_write 0\nnr_vmscan_immediate_reclaim 0\nnr_dirtied 199675\nnr_written 193391\nnr_throttled_written 0\nnr_kernel_misc_reclaimable 0\nnr_foll_pin_acquired 22\nnr_foll_pin_released 22\nnr_kernel_stack 6160\nnr_page_table_pages 728\nnr_sec_page_table_pages 9\nnr_iommu_pages 9\nnr_swapcached 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\nnr_dirty_threshold 90121\nnr_dirty_background_threshold 45060\nnr_memmap_pages 0\nnr_memmap_boot_pages 2048\npgpgin 4282154\npgpgout 2922065\npswpin 0\npswpout 0\npgalloc_dma 157094118\npgalloc_dma32 0\npgalloc_normal 158446924\npgalloc_movable 0\nallocstall_dma 0\nallocstall_dma32 0\nallocstall_normal 0\nallocstall_movable 0\npgskip_dma 0\npgskip_dma32 0\npgskip_normal 0\npgskip_movable 0\npgfree 316064720\npgactivate 260\npgdeactivate 0\npglazyfree 0\npgfault 924547990\npgmajfault 5691\npglazyfreed 0\npgrefill 33771\npgreuse 13960252\npgsteal_kswapd 7785\npgsteal_direct 0\npgsteal_khugepaged 0\npgscan_kswapd 8164\npgscan_direct 0\npgscan_khugepaged 0\npgscan_direct_throttle 0\npgscan_anon 0\npgscan_file 8164\npgsteal_anon 0\npgsteal_file 7785\nzone_reclaim_success 0\nzone_reclaim_failed 0\npginodesteal 0\nslabs_scanned 61206\nkswapd_inodesteal 10\nkswapd_low_wmark_hit_quickly 4\nkswapd_high_wmark_hit_quickly 1\npageoutrun 33\npgrotated 1\ndrop_pagecache 0\ndrop_slab 0\noom_kill 0\npgmigrate_success 171774\npgmigrate_fail 167381\nthp_migration_success 0\nthp_migration_fail 0\nthp_migration_split 0\ncompact_migrate_scanned 2238825\ncompact_free_scanned 8328223\ncompact_isolated 835749\ncompact_stall 0\ncompact_fail 0\ncompact_success 0\ncompact_daemon_wake 13\ncompact_daemon_migrate_scanned 2238825\ncompact_daemon_free_scanned 8328223\ncma_alloc_success 9\ncma_alloc_fail 0\nunevictable_pgs_culled 69882\nunevictable_pgs_scanned 65534\nunevictable_pgs_rescued 65542\nunevictable_pgs_mlocked 8\nunevictable_pgs_munlocked 8\nunevictable_pgs_cleared 0\nunevictable_pgs_stranded 0\nswap_ra 0\nswap_ra_hit 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nnr_unstable 0\n"
+          },
+          "zram": {
+            "command": [
+              "zramctl",
+              "--output-all",
+              "--bytes"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:09:48+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:09:48+00:00",
+            "stderr": "",
+            "stdout": "NAME         DISKSIZE  DATA COMPR ALGORITHM STREAMS ZERO-PAGES TOTAL MEM-LIMIT MEM-USED MIGRATED COMP-RATIO MOUNTPOINT\n/dev/zram0 2147483648 16384    69 zstd            4          0 49152         0    49152        0     0.3333 [SWAP]\n"
+          }
+        },
+        "cpu_frequency": [
+          {
+            "current_khz": "2000000",
+            "governor": "ondemand",
+            "maximum_khz": "2400000",
+            "minimum_khz": "1500000",
+            "policy": "policy0"
+          }
+        ],
+        "machine": "aarch64",
+        "platform": "Linux-6.12.75+rpt-rpi-2712-aarch64-with-glibc2.41",
+        "thermal_zones": [
+          {
+            "millidegrees_c": 64450,
+            "type": "cpu-thermal",
+            "zone": "thermal_zone0"
+          }
+        ]
+      },
+      "environment_before": {
+        "captured_utc": "2026-11-29T07:21:53+00:00",
+        "commands": {
+          "accelerator_workloads": {
+            "command": [
+              "pgrep",
+              "-af",
+              "llama-(server|bench|perplexity)|qpu-model-quality|qpu_.*(bench|smoke)|record_smolvla|smolvla.*(benchmark|quality|replay)"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:53+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:53+00:00",
+            "stderr": "",
+            "stdout": "",
+            "stdout_unfiltered": "1303439 /bin/bash -c .venv/bin/python -u scripts/run_rebuttal_diagnostics.py --output benchmark_runs/20261129-pmic-thermal/sustained-control --timeout 5400 -- .venv/bin/python -u scripts/run_llama_pmic_thermal.py --server build/artifact-llama-clean/build/bin/llama-server --plugin build/artifact-native-safe/llama-qpu-runtime/libggml-qpu-inline.so --integration build/artifact-native-safe/llama-qpu-runtime --model /home/yiannis/side/models/gemma-4-E2B-qat-it-GGUF/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf --output benchmark_runs/20261129-pmic-thermal/sustained --pairs 3 --warmup-seconds 120 --measure-seconds 300 --idle-seconds 30 --interval 0.5 --skip-preflight --skip-pilot --pilot-record benchmark_runs/20261129-pmic-thermal/pilot/campaign.json > benchmark_runs/20261129-pmic-thermal/sustained.log 2>&1\n1303440 .venv/bin/python -u scripts/run_rebuttal_diagnostics.py --output benchmark_runs/20261129-pmic-thermal/sustained-control --timeout 5400 -- .venv/bin/python -u scripts/run_llama_pmic_thermal.py --server build/artifact-llama-clean/build/bin/llama-server --plugin build/artifact-native-safe/llama-qpu-runtime/libggml-qpu-inline.so --integration build/artifact-native-safe/llama-qpu-runtime --model /home/yiannis/side/models/gemma-4-E2B-qat-it-GGUF/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf --output benchmark_runs/20261129-pmic-thermal/sustained --pairs 3 --warmup-seconds 120 --measure-seconds 300 --idle-seconds 30 --interval 0.5 --skip-preflight --skip-pilot --pilot-record benchmark_runs/20261129-pmic-thermal/pilot/campaign.json\n"
+          },
+          "cpu_clock": {
+            "command": [
+              "vcgencmd",
+              "measure_clock",
+              "arm"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:53+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:53+00:00",
+            "stderr": "",
+            "stdout": "frequency(0)=2400020480\n"
+          },
+          "firmware": {
+            "command": [
+              "vcgencmd",
+              "version"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:53+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:53+00:00",
+            "stderr": "",
+            "stdout": "2026/01/21 13:38:47 \nCopyright (c) 2012 Broadcom\nversion ab8a9dde (release) (embedded)\n"
+          },
+          "kernel": {
+            "command": [
+              "uname",
+              "-a"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:53+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:53+00:00",
+            "stderr": "",
+            "stdout": "Linux yiannis 6.12.75+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.75-1+rpt1 (2026-03-11) aarch64 GNU/Linux\n"
+          },
+          "llama_servers": {
+            "command": [
+              "pgrep",
+              "-a",
+              "-x",
+              "llama-server"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:53+00:00",
+            "returncode": 1,
+            "started_utc": "2026-11-29T07:21:53+00:00",
+            "stderr": "",
+            "stdout": "",
+            "stdout_unfiltered": ""
+          },
+          "lscpu": {
+            "command": [
+              "lscpu"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:53+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:53+00:00",
+            "stderr": "",
+            "stdout": "Architecture:                            aarch64\nCPU op-mode(s):                          32-bit, 64-bit\nByte Order:                              Little Endian\nCPU(s):                                  4\nOn-line CPU(s) list:                     0-3\nVendor ID:                               ARM\nModel name:                              Cortex-A76\nModel:                                   1\nThread(s) per core:                      1\nCore(s) per cluster:                     4\nSocket(s):                               -\nCluster(s):                              1\nStepping:                                r4p1\nCPU(s) scaling MHz:                      100%\nCPU max MHz:                             2400.0000\nCPU min MHz:                             1500.0000\nBogoMIPS:                                108.00\nFlags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp\nL1d cache:                               256 KiB (4 instances)\nL1i cache:                               256 KiB (4 instances)\nL2 cache:                                2 MiB (4 instances)\nL3 cache:                                2 MiB (1 instance)\nNUMA node(s):                            8\nNUMA node0 CPU(s):                       0-3\nNUMA node1 CPU(s):                       0-3\nNUMA node2 CPU(s):                       0-3\nNUMA node3 CPU(s):                       0-3\nNUMA node4 CPU(s):                       0-3\nNUMA node5 CPU(s):                       0-3\nNUMA node6 CPU(s):                       0-3\nNUMA node7 CPU(s):                       0-3\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; CSV2, BHB\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n"
+          },
+          "memory": {
+            "command": [
+              "free",
+              "--bytes"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:53+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:53+00:00",
+            "stderr": "",
+            "stdout": "               total        used        free      shared  buff/cache   available\nMem:      8450408448   950796288  2468364288   194412544  5317181440  7499612160\nSwap:              0           0           0\n"
+          },
+          "process_affinity": {
+            "command": [
+              "taskset",
+              "--pid",
+              "--cpu-list",
+              "1303440"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:53+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:53+00:00",
+            "stderr": "",
+            "stdout": "pid 1303440's current affinity list: 0-3\n"
+          },
+          "swap": {
+            "command": [
+              "swapon",
+              "--show",
+              "--bytes",
+              "--output-all"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:53+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:53+00:00",
+            "stderr": "",
+            "stdout": ""
+          },
+          "swap_configuration": {
+            "command": [
+              "swapon",
+              "--show=NAME,TYPE,SIZE,PRIO",
+              "--bytes",
+              "--noheadings"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:53+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:53+00:00",
+            "stderr": "",
+            "stdout": ""
+          },
+          "swap_used_bytes": {
+            "command": [
+              "swapon",
+              "--show=USED",
+              "--bytes",
+              "--noheadings"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:53+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:53+00:00",
+            "stderr": "",
+            "stdout": ""
+          },
+          "system_load": {
+            "command": [
+              "uptime"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:53+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:53+00:00",
+            "stderr": "",
+            "stdout": " 02:21:53 up 8 days,  7:46,  4 users,  load average: 1.42, 1.76, 0.90\n"
+          },
+          "temperature": {
+            "command": [
+              "vcgencmd",
+              "measure_temp"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:53+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:53+00:00",
+            "stderr": "",
+            "stdout": "temp=52.7'C\n"
+          },
+          "throttling": {
+            "command": [
+              "vcgencmd",
+              "get_throttled"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:53+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:53+00:00",
+            "stderr": "",
+            "stdout": "throttled=0x0\n"
+          },
+          "v3d_clock": {
+            "command": [
+              "vcgencmd",
+              "measure_clock",
+              "v3d"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:53+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:53+00:00",
+            "stderr": "",
+            "stdout": "frequency(0)=960006208\n"
+          },
+          "vmstat": {
+            "command": [
+              "cat",
+              "/proc/vmstat"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:53+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:53+00:00",
+            "stderr": "",
+            "stdout": "nr_free_pages 150627\nnr_zone_inactive_anon 0\nnr_zone_active_anon 37562\nnr_zone_inactive_file 243870\nnr_zone_active_file 60023\nnr_zone_unevictable 646\nnr_zone_write_pending 56\nnr_mlock 0\nnr_bounce 0\nnr_zspages 3\nnr_free_cma 125\nnuma_hit 312976721\nnuma_miss 66\nnuma_foreign 66\nnuma_interleave 311753296\nnuma_local 41028151\nnuma_other 271948637\nnr_inactive_anon 0\nnr_active_anon 37562\nnr_inactive_file 243870\nnr_active_file 60023\nnr_unevictable 646\nnr_slab_reclaimable 8810\nnr_slab_unreclaimable 3595\nnr_isolated_anon 0\nnr_isolated_file 0\nworkingset_nodes 10\nworkingset_refault_anon 0\nworkingset_refault_file 16\nworkingset_activate_anon 0\nworkingset_activate_file 16\nworkingset_restore_anon 0\nworkingset_restore_file 4\nworkingset_nodereclaim 0\nnr_anon_pages 26391\nnr_mapped 31380\nnr_file_pages 315724\nnr_dirty 56\nnr_writeback 0\nnr_writeback_temp 0\nnr_shmem 11866\nnr_shmem_hugepages 0\nnr_shmem_pmdmapped 0\nnr_file_hugepages 0\nnr_file_pmdmapped 0\nnr_anon_transparent_hugepages 0\nnr_vmscan_write 0\nnr_vmscan_immediate_reclaim 0\nnr_dirtied 184031\nnr_written 179263\nnr_throttled_written 0\nnr_kernel_misc_reclaimable 0\nnr_foll_pin_acquired 22\nnr_foll_pin_released 22\nnr_kernel_stack 6416\nnr_page_table_pages 745\nnr_sec_page_table_pages 9\nnr_iommu_pages 9\nnr_swapcached 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\nnr_dirty_threshold 90473\nnr_dirty_background_threshold 45236\nnr_memmap_pages 0\nnr_memmap_boot_pages 2048\npgpgin 4278906\npgpgout 2750117\npswpin 0\npswpout 0\npgalloc_dma 155837440\npgalloc_dma32 0\npgalloc_normal 157161361\npgalloc_movable 0\nallocstall_dma 0\nallocstall_dma32 0\nallocstall_normal 0\nallocstall_movable 0\npgskip_dma 0\npgskip_dma32 0\npgskip_normal 0\npgskip_movable 0\npgfree 313237093\npgactivate 203\npgdeactivate 0\npglazyfree 0\npgfault 919113093\npgmajfault 5687\npglazyfreed 0\npgrefill 12558\npgreuse 13877941\npgsteal_kswapd 6550\npgsteal_direct 0\npgsteal_khugepaged 0\npgscan_kswapd 6848\npgscan_direct 0\npgscan_khugepaged 0\npgscan_direct_throttle 0\npgscan_anon 0\npgscan_file 6848\npgsteal_anon 0\npgsteal_file 6550\nzone_reclaim_success 0\nzone_reclaim_failed 0\npginodesteal 0\nslabs_scanned 30208\nkswapd_inodesteal 1\nkswapd_low_wmark_hit_quickly 3\nkswapd_high_wmark_hit_quickly 1\npageoutrun 17\npgrotated 1\ndrop_pagecache 0\ndrop_slab 0\noom_kill 0\npgmigrate_success 77511\npgmigrate_fail 8409\nthp_migration_success 0\nthp_migration_fail 0\nthp_migration_split 0\ncompact_migrate_scanned 187343\ncompact_free_scanned 523684\ncompact_isolated 180330\ncompact_stall 0\ncompact_fail 0\ncompact_success 0\ncompact_daemon_wake 5\ncompact_daemon_migrate_scanned 187343\ncompact_daemon_free_scanned 523684\ncma_alloc_success 9\ncma_alloc_fail 0\nunevictable_pgs_culled 31911\nunevictable_pgs_scanned 27563\nunevictable_pgs_rescued 27571\nunevictable_pgs_mlocked 8\nunevictable_pgs_munlocked 8\nunevictable_pgs_cleared 0\nunevictable_pgs_stranded 0\nswap_ra 0\nswap_ra_hit 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nnr_unstable 0\n"
+          },
+          "zram": {
+            "command": [
+              "zramctl",
+              "--output-all",
+              "--bytes"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:53+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:53+00:00",
+            "stderr": "",
+            "stdout": "NAME         DISKSIZE DATA COMPR ALGORITHM STREAMS ZERO-PAGES TOTAL MEM-LIMIT MEM-USED MIGRATED COMP-RATIO MOUNTPOINT\n/dev/zram0 2147483648    0     0 zstd            4          0     0         0        0        0        nan \n"
+          }
+        },
+        "cpu_frequency": [
+          {
+            "current_khz": "2400000",
+            "governor": "performance",
+            "maximum_khz": "2400000",
+            "minimum_khz": "1500000",
+            "policy": "policy0"
+          }
+        ],
+        "machine": "aarch64",
+        "platform": "Linux-6.12.75+rpt-rpi-2712-aarch64-with-glibc2.41",
+        "thermal_zones": [
+          {
+            "millidegrees_c": 51250,
+            "type": "cpu-thermal",
+            "zone": "thermal_zone0"
+          }
+        ]
+      },
+      "environment_original": {
+        "captured_utc": "2026-11-29T07:21:52+00:00",
+        "commands": {
+          "accelerator_workloads": {
+            "command": [
+              "pgrep",
+              "-af",
+              "llama-(server|bench|perplexity)|qpu-model-quality|qpu_.*(bench|smoke)|record_smolvla|smolvla.*(benchmark|quality|replay)"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:52+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:52+00:00",
+            "stderr": "",
+            "stdout": "",
+            "stdout_unfiltered": "1303439 /bin/bash -c .venv/bin/python -u scripts/run_rebuttal_diagnostics.py --output benchmark_runs/20261129-pmic-thermal/sustained-control --timeout 5400 -- .venv/bin/python -u scripts/run_llama_pmic_thermal.py --server build/artifact-llama-clean/build/bin/llama-server --plugin build/artifact-native-safe/llama-qpu-runtime/libggml-qpu-inline.so --integration build/artifact-native-safe/llama-qpu-runtime --model /home/yiannis/side/models/gemma-4-E2B-qat-it-GGUF/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf --output benchmark_runs/20261129-pmic-thermal/sustained --pairs 3 --warmup-seconds 120 --measure-seconds 300 --idle-seconds 30 --interval 0.5 --skip-preflight --skip-pilot --pilot-record benchmark_runs/20261129-pmic-thermal/pilot/campaign.json > benchmark_runs/20261129-pmic-thermal/sustained.log 2>&1\n1303440 .venv/bin/python -u scripts/run_rebuttal_diagnostics.py --output benchmark_runs/20261129-pmic-thermal/sustained-control --timeout 5400 -- .venv/bin/python -u scripts/run_llama_pmic_thermal.py --server build/artifact-llama-clean/build/bin/llama-server --plugin build/artifact-native-safe/llama-qpu-runtime/libggml-qpu-inline.so --integration build/artifact-native-safe/llama-qpu-runtime --model /home/yiannis/side/models/gemma-4-E2B-qat-it-GGUF/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf --output benchmark_runs/20261129-pmic-thermal/sustained --pairs 3 --warmup-seconds 120 --measure-seconds 300 --idle-seconds 30 --interval 0.5 --skip-preflight --skip-pilot --pilot-record benchmark_runs/20261129-pmic-thermal/pilot/campaign.json\n"
+          },
+          "cpu_clock": {
+            "command": [
+              "vcgencmd",
+              "measure_clock",
+              "arm"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:52+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:52+00:00",
+            "stderr": "",
+            "stdout": "frequency(0)=2000023680\n"
+          },
+          "firmware": {
+            "command": [
+              "vcgencmd",
+              "version"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:52+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:52+00:00",
+            "stderr": "",
+            "stdout": "2026/01/21 13:38:47 \nCopyright (c) 2012 Broadcom\nversion ab8a9dde (release) (embedded)\n"
+          },
+          "kernel": {
+            "command": [
+              "uname",
+              "-a"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:52+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:52+00:00",
+            "stderr": "",
+            "stdout": "Linux yiannis 6.12.75+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.75-1+rpt1 (2026-03-11) aarch64 GNU/Linux\n"
+          },
+          "llama_servers": {
+            "command": [
+              "pgrep",
+              "-a",
+              "-x",
+              "llama-server"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:52+00:00",
+            "returncode": 1,
+            "started_utc": "2026-11-29T07:21:52+00:00",
+            "stderr": "",
+            "stdout": "",
+            "stdout_unfiltered": ""
+          },
+          "lscpu": {
+            "command": [
+              "lscpu"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:52+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:52+00:00",
+            "stderr": "",
+            "stdout": "Architecture:                            aarch64\nCPU op-mode(s):                          32-bit, 64-bit\nByte Order:                              Little Endian\nCPU(s):                                  4\nOn-line CPU(s) list:                     0-3\nVendor ID:                               ARM\nModel name:                              Cortex-A76\nModel:                                   1\nThread(s) per core:                      1\nCore(s) per cluster:                     4\nSocket(s):                               -\nCluster(s):                              1\nStepping:                                r4p1\nCPU(s) scaling MHz:                      100%\nCPU max MHz:                             2400.0000\nCPU min MHz:                             1500.0000\nBogoMIPS:                                108.00\nFlags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp\nL1d cache:                               256 KiB (4 instances)\nL1i cache:                               256 KiB (4 instances)\nL2 cache:                                2 MiB (4 instances)\nL3 cache:                                2 MiB (1 instance)\nNUMA node(s):                            8\nNUMA node0 CPU(s):                       0-3\nNUMA node1 CPU(s):                       0-3\nNUMA node2 CPU(s):                       0-3\nNUMA node3 CPU(s):                       0-3\nNUMA node4 CPU(s):                       0-3\nNUMA node5 CPU(s):                       0-3\nNUMA node6 CPU(s):                       0-3\nNUMA node7 CPU(s):                       0-3\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; CSV2, BHB\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n"
+          },
+          "memory": {
+            "command": [
+              "free",
+              "--bytes"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:52+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:52+00:00",
+            "stderr": "",
+            "stdout": "               total        used        free      shared  buff/cache   available\nMem:      8450408448   918175744  2501509120   194412544  5316673536  7532232704\nSwap:     2147467264           0  2147467264\n"
+          },
+          "process_affinity": {
+            "command": [
+              "taskset",
+              "--pid",
+              "--cpu-list",
+              "1303440"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:52+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:52+00:00",
+            "stderr": "",
+            "stdout": "pid 1303440's current affinity list: 0-3\n"
+          },
+          "swap": {
+            "command": [
+              "swapon",
+              "--show",
+              "--bytes",
+              "--output-all"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:52+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:52+00:00",
+            "stderr": "",
+            "stdout": "NAME       TYPE            SIZE USED PRIO UUID LABEL\n/dev/zram0 partition 2147467264    0  100      \n"
+          },
+          "swap_configuration": {
+            "command": [
+              "swapon",
+              "--show=NAME,TYPE,SIZE,PRIO",
+              "--bytes",
+              "--noheadings"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:52+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:52+00:00",
+            "stderr": "",
+            "stdout": "/dev/zram0 partition 2147467264 100\n"
+          },
+          "swap_used_bytes": {
+            "command": [
+              "swapon",
+              "--show=USED",
+              "--bytes",
+              "--noheadings"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:52+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:52+00:00",
+            "stderr": "",
+            "stdout": "0\n"
+          },
+          "system_load": {
+            "command": [
+              "uptime"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:52+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:52+00:00",
+            "stderr": "",
+            "stdout": " 02:21:52 up 8 days,  7:46,  4 users,  load average: 1.42, 1.76, 0.90\n"
+          },
+          "temperature": {
+            "command": [
+              "vcgencmd",
+              "measure_temp"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:52+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:52+00:00",
+            "stderr": "",
+            "stdout": "temp=51.6'C\n"
+          },
+          "throttling": {
+            "command": [
+              "vcgencmd",
+              "get_throttled"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:52+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:52+00:00",
+            "stderr": "",
+            "stdout": "throttled=0x0\n"
+          },
+          "v3d_clock": {
+            "command": [
+              "vcgencmd",
+              "measure_clock",
+              "v3d"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:52+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:52+00:00",
+            "stderr": "",
+            "stdout": "frequency(0)=551120384\n"
+          },
+          "vmstat": {
+            "command": [
+              "cat",
+              "/proc/vmstat"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:52+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:52+00:00",
+            "stderr": "",
+            "stdout": "nr_free_pages 152680\nnr_zone_inactive_anon 0\nnr_zone_active_anon 37212\nnr_zone_inactive_file 243841\nnr_zone_active_file 60022\nnr_zone_unevictable 646\nnr_zone_write_pending 53\nnr_mlock 0\nnr_bounce 0\nnr_zspages 3\nnr_free_cma 125\nnuma_hit 312968281\nnuma_miss 66\nnuma_foreign 66\nnuma_interleave 311745003\nnuma_local 41027077\nnuma_other 271941271\nnr_inactive_anon 0\nnr_active_anon 37212\nnr_inactive_file 243841\nnr_active_file 60022\nnr_unevictable 646\nnr_slab_reclaimable 8809\nnr_slab_unreclaimable 3557\nnr_isolated_anon 0\nnr_isolated_file 0\nworkingset_nodes 10\nworkingset_refault_anon 0\nworkingset_refault_file 13\nworkingset_activate_anon 0\nworkingset_activate_file 13\nworkingset_restore_anon 0\nworkingset_restore_file 4\nworkingset_nodereclaim 0\nnr_anon_pages 26029\nnr_mapped 31189\nnr_file_pages 315695\nnr_dirty 53\nnr_writeback 0\nnr_writeback_temp 0\nnr_shmem 11866\nnr_shmem_hugepages 0\nnr_shmem_pmdmapped 0\nnr_file_hugepages 0\nnr_file_pmdmapped 0\nnr_anon_transparent_hugepages 0\nnr_vmscan_write 0\nnr_vmscan_immediate_reclaim 0\nnr_dirtied 184028\nnr_written 179263\nnr_throttled_written 0\nnr_kernel_misc_reclaimable 0\nnr_foll_pin_acquired 22\nnr_foll_pin_released 22\nnr_kernel_stack 6384\nnr_page_table_pages 713\nnr_sec_page_table_pages 9\nnr_iommu_pages 9\nnr_swapcached 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\nnr_dirty_threshold 90877\nnr_dirty_background_threshold 45438\nnr_memmap_pages 0\nnr_memmap_boot_pages 2048\npgpgin 4278090\npgpgout 2750117\npswpin 0\npswpout 0\npgalloc_dma 155833518\npgalloc_dma32 0\npgalloc_normal 157156819\npgalloc_movable 0\nallocstall_dma 0\nallocstall_dma32 0\nallocstall_normal 0\nallocstall_movable 0\npgskip_dma 0\npgskip_dma32 0\npgskip_normal 0\npgskip_movable 0\npgfree 313228476\npgactivate 203\npgdeactivate 0\npglazyfree 0\npgfault 919098897\npgmajfault 5687\npglazyfreed 0\npgrefill 12558\npgreuse 13876725\npgsteal_kswapd 6550\npgsteal_direct 0\npgsteal_khugepaged 0\npgscan_kswapd 6848\npgscan_direct 0\npgscan_khugepaged 0\npgscan_direct_throttle 0\npgscan_anon 0\npgscan_file 6848\npgsteal_anon 0\npgsteal_file 6550\nzone_reclaim_success 0\nzone_reclaim_failed 0\npginodesteal 0\nslabs_scanned 30208\nkswapd_inodesteal 1\nkswapd_low_wmark_hit_quickly 3\nkswapd_high_wmark_hit_quickly 1\npageoutrun 17\npgrotated 1\ndrop_pagecache 0\ndrop_slab 0\noom_kill 0\npgmigrate_success 77511\npgmigrate_fail 8409\nthp_migration_success 0\nthp_migration_fail 0\nthp_migration_split 0\ncompact_migrate_scanned 187343\ncompact_free_scanned 523684\ncompact_isolated 180330\ncompact_stall 0\ncompact_fail 0\ncompact_success 0\ncompact_daemon_wake 5\ncompact_daemon_migrate_scanned 187343\ncompact_daemon_free_scanned 523684\ncma_alloc_success 9\ncma_alloc_fail 0\nunevictable_pgs_culled 31911\nunevictable_pgs_scanned 27563\nunevictable_pgs_rescued 27571\nunevictable_pgs_mlocked 8\nunevictable_pgs_munlocked 8\nunevictable_pgs_cleared 0\nunevictable_pgs_stranded 0\nswap_ra 0\nswap_ra_hit 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nnr_unstable 0\n"
+          },
+          "zram": {
+            "command": [
+              "zramctl",
+              "--output-all",
+              "--bytes"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T07:21:52+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T07:21:52+00:00",
+            "stderr": "",
+            "stdout": "NAME         DISKSIZE  DATA COMPR ALGORITHM STREAMS ZERO-PAGES TOTAL MEM-LIMIT MEM-USED MIGRATED COMP-RATIO MOUNTPOINT\n/dev/zram0 2147483648 16384    69 zstd            4          0 49152         0    49152        0     0.3333 [SWAP]\n"
+          }
+        },
+        "cpu_frequency": [
+          {
+            "current_khz": "2400000",
+            "governor": "ondemand",
+            "maximum_khz": "2400000",
+            "minimum_khz": "1500000",
+            "policy": "policy0"
+          }
+        ],
+        "machine": "aarch64",
+        "platform": "Linux-6.12.75+rpt-rpi-2712-aarch64-with-glibc2.41",
+        "thermal_zones": [
+          {
+            "millidegrees_c": 50150,
+            "type": "cpu-thermal",
+            "zone": "thermal_zone0"
+          }
+        ]
+      },
+      "finished_utc": "2026-11-29T08:09:48+00:00",
+      "kernel_error_lines": [],
+      "mmu_logging": {
+        "during": "Y",
+        "original": "N",
+        "path": "/sys/module/v3d/parameters/debug_mmu",
+        "restored": true,
+        "verified": true
+      },
+      "result": {
+        "invalid_reason": null,
+        "kernel": "",
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "2026-11-29T07:21:56+00:00 starting sustained pair=0 mode=qpu\n2026-11-29T07:25:10+00:00 pair=0 mode=qpu measured_requests=9 temperature=71.6\n2026-11-29T07:25:41+00:00 pair=0 mode=qpu measured_requests=18 temperature=73.25\n2026-11-29T07:26:12+00:00 pair=0 mode=qpu measured_requests=27 temperature=72.7\n2026-11-29T07:26:43+00:00 pair=0 mode=qpu measured_requests=36 temperature=73.8\n2026-11-29T07:27:14+00:00 pair=0 mode=qpu measured_requests=45 temperature=73.8\n2026-11-29T07:27:45+00:00 pair=0 mode=qpu measured_requests=54 temperature=74.35\n2026-11-29T07:28:16+00:00 pair=0 mode=qpu measured_requests=63 temperature=73.25\n2026-11-29T07:28:46+00:00 pair=0 mode=qpu measured_requests=72 temperature=71.05\n2026-11-29T07:29:17+00:00 pair=0 mode=qpu measured_requests=81 temperature=71.6\n2026-11-29T07:29:43+00:00 starting sustained pair=0 mode=cpu\n2026-11-29T07:33:13+00:00 pair=0 mode=cpu measured_requests=9 temperature=71.6\n2026-11-29T07:33:44+00:00 pair=0 mode=cpu measured_requests=18 temperature=73.8\n2026-11-29T07:34:16+00:00 pair=0 mode=cpu measured_requests=27 temperature=72.7\n2026-11-29T07:34:48+00:00 pair=0 mode=cpu measured_requests=36 temperature=73.25\n2026-11-29T07:35:19+00:00 pair=0 mode=cpu measured_requests=45 temperature=72.15\n2026-11-29T07:35:51+00:00 pair=0 mode=cpu measured_requests=54 temperature=72.7\n2026-11-29T07:36:23+00:00 pair=0 mode=cpu measured_requests=63 temperature=72.7\n2026-11-29T07:36:55+00:00 pair=0 mode=cpu measured_requests=72 temperature=71.05\n2026-11-29T07:37:27+00:00 pair=0 mode=cpu measured_requests=81 temperature=74.35\n2026-11-29T07:37:46+00:00 starting sustained pair=1 mode=cpu\n2026-11-29T07:41:16+00:00 pair=1 mode=cpu measured_requests=9 temperature=73.8\n2026-11-29T07:41:47+00:00 pair=1 mode=cpu measured_requests=18 temperature=70.5\n2026-11-29T07:42:19+00:00 pair=1 mode=cpu measured_requests=27 temperature=74.35\n2026-11-29T07:42:51+00:00 pair=1 mode=cpu measured_requests=36 temperature=70.5\n2026-11-29T07:43:22+00:00 pair=1 mode=cpu measured_requests=45 temperature=75.45\n2026-11-29T07:43:54+00:00 pair=1 mode=cpu measured_requests=54 temperature=71.05\n2026-11-29T07:44:25+00:00 pair=1 mode=cpu measured_requests=63 temperature=74.9\n2026-11-29T07:44:57+00:00 pair=1 mode=cpu measured_requests=72 temperature=71.05\n2026-11-29T07:45:29+00:00 pair=1 mode=cpu measured_requests=81 temperature=72.15\n2026-11-29T07:45:47+00:00 starting sustained pair=1 mode=qpu\n2026-11-29T07:49:14+00:00 pair=1 mode=qpu measured_requests=9 temperature=72.15\n2026-11-29T07:49:45+00:00 pair=1 mode=qpu measured_requests=18 temperature=76.0\n2026-11-29T07:50:16+00:00 pair=1 mode=qpu measured_requests=27 temperature=73.8\n2026-11-29T07:50:47+00:00 pair=1 mode=qpu measured_requests=36 temperature=71.6\n2026-11-29T07:51:17+00:00 pair=1 mode=qpu measured_requests=45 temperature=74.35\n2026-11-29T07:51:48+00:00 pair=1 mode=qpu measured_requests=54 temperature=71.6\n2026-11-29T07:52:19+00:00 pair=1 mode=qpu measured_requests=63 temperature=74.35\n2026-11-29T07:52:50+00:00 pair=1 mode=qpu measured_requests=72 temperature=72.7\n2026-11-29T07:53:21+00:00 pair=1 mode=qpu measured_requests=81 temperature=74.9\n2026-11-29T07:53:46+00:00 starting sustained pair=2 mode=cpu\n2026-11-29T07:57:12+00:00 pair=2 mode=cpu measured_requests=9 temperature=74.35\n2026-11-29T07:57:43+00:00 pair=2 mode=cpu measured_requests=18 temperature=71.05\n2026-11-29T07:58:15+00:00 pair=2 mode=cpu measured_requests=27 temperature=73.25\n2026-11-29T07:58:47+00:00 pair=2 mode=cpu measured_requests=36 temperature=74.35\n2026-11-29T07:59:18+00:00 pair=2 mode=cpu measured_requests=45 temperature=72.15\n2026-11-29T07:59:50+00:00 pair=2 mode=cpu measured_requests=54 temperature=72.7\n2026-11-29T08:00:21+00:00 pair=2 mode=cpu measured_requests=63 temperature=70.5\n2026-11-29T08:00:53+00:00 pair=2 mode=cpu measured_requests=72 temperature=74.9\n2026-11-29T08:01:25+00:00 pair=2 mode=cpu measured_requests=81 temperature=72.15\n2026-11-29T08:01:44+00:00 starting sustained pair=2 mode=qpu\n2026-11-29T08:05:15+00:00 pair=2 mode=qpu measured_requests=9 temperature=73.8\n2026-11-29T08:05:46+00:00 pair=2 mode=qpu measured_requests=18 temperature=74.35\n2026-11-29T08:06:17+00:00 pair=2 mode=qpu measured_requests=27 temperature=73.25\n2026-11-29T08:06:48+00:00 pair=2 mode=qpu measured_requests=36 temperature=74.35\n2026-11-29T08:07:19+00:00 pair=2 mode=qpu measured_requests=45 temperature=74.35\n2026-11-29T08:07:52+00:00 pair=2 mode=qpu measured_requests=54 temperature=73.25\n2026-11-29T08:08:23+00:00 pair=2 mode=qpu measured_requests=63 temperature=73.25\n2026-11-29T08:08:54+00:00 pair=2 mode=qpu measured_requests=72 temperature=72.15\n2026-11-29T08:09:25+00:00 pair=2 mode=qpu measured_requests=81 temperature=71.6\n",
+        "undervoltage_event_count": 0
+      },
+      "retained_for_latency": true,
+      "started_utc": "2026-11-29T07:21:52+00:00"
+    },
+    "m257-control": {
+      "command": [
+        ".venv/bin/python",
+        "-u",
+        "scripts/run_llama_pmic_thermal.py",
+        "--server",
+        "build/artifact-llama-clean/build/bin/llama-server",
+        "--plugin",
+        "build/artifact-native-safe/llama-qpu-runtime/libggml-qpu-inline.so",
+        "--integration",
+        "build/artifact-native-safe/llama-qpu-runtime",
+        "--model",
+        "/home/yiannis/side/models/gemma-4-E2B-qat-it-GGUF/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf",
+        "--output",
+        "benchmark_runs/20261129-pmic-thermal/sustained-m257",
+        "--suffix-tokens",
+        "256",
+        "--pairs",
+        "1",
+        "--warmup-seconds",
+        "120",
+        "--measure-seconds",
+        "300",
+        "--idle-seconds",
+        "30",
+        "--interval",
+        "0.5",
+        "--skip-preflight",
+        "--skip-pilot",
+        "--pilot-record",
+        "benchmark_runs/20261129-pmic-thermal/pilot/campaign.json"
+      ],
+      "completed": true,
+      "environment_after": {
+        "captured_utc": "2026-11-29T08:26:26+00:00",
+        "commands": {
+          "accelerator_workloads": {
+            "command": [
+              "pgrep",
+              "-af",
+              "llama-(server|bench|perplexity)|qpu-model-quality|qpu_.*(bench|smoke)|record_smolvla|smolvla.*(benchmark|quality|replay)"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:26:26+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:26:26+00:00",
+            "stderr": "",
+            "stdout": "",
+            "stdout_unfiltered": "1326346 /bin/bash -c .venv/bin/python -u scripts/run_rebuttal_diagnostics.py --output benchmark_runs/20261129-pmic-thermal/m257-control --timeout 2400 -- .venv/bin/python -u scripts/run_llama_pmic_thermal.py --server build/artifact-llama-clean/build/bin/llama-server --plugin build/artifact-native-safe/llama-qpu-runtime/libggml-qpu-inline.so --integration build/artifact-native-safe/llama-qpu-runtime --model /home/yiannis/side/models/gemma-4-E2B-qat-it-GGUF/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf --output benchmark_runs/20261129-pmic-thermal/sustained-m257 --suffix-tokens 256 --pairs 1 --warmup-seconds 120 --measure-seconds 300 --idle-seconds 30 --interval 0.5 --skip-preflight --skip-pilot --pilot-record benchmark_runs/20261129-pmic-thermal/pilot/campaign.json > benchmark_runs/20261129-pmic-thermal/m257.log 2>&1\n1326347 .venv/bin/python -u scripts/run_rebuttal_diagnostics.py --output benchmark_runs/20261129-pmic-thermal/m257-control --timeout 2400 -- .venv/bin/python -u scripts/run_llama_pmic_thermal.py --server build/artifact-llama-clean/build/bin/llama-server --plugin build/artifact-native-safe/llama-qpu-runtime/libggml-qpu-inline.so --integration build/artifact-native-safe/llama-qpu-runtime --model /home/yiannis/side/models/gemma-4-E2B-qat-it-GGUF/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf --output benchmark_runs/20261129-pmic-thermal/sustained-m257 --suffix-tokens 256 --pairs 1 --warmup-seconds 120 --measure-seconds 300 --idle-seconds 30 --interval 0.5 --skip-preflight --skip-pilot --pilot-record benchmark_runs/20261129-pmic-thermal/pilot/campaign.json\n"
+          },
+          "cpu_clock": {
+            "command": [
+              "vcgencmd",
+              "measure_clock",
+              "arm"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:26:26+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:26:26+00:00",
+            "stderr": "",
+            "stdout": "frequency(0)=1600020224\n"
+          },
+          "firmware": {
+            "command": [
+              "vcgencmd",
+              "version"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:26:26+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:26:26+00:00",
+            "stderr": "",
+            "stdout": "2026/01/21 13:38:47 \nCopyright (c) 2012 Broadcom\nversion ab8a9dde (release) (embedded)\n"
+          },
+          "kernel": {
+            "command": [
+              "uname",
+              "-a"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:26:26+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:26:26+00:00",
+            "stderr": "",
+            "stdout": "Linux yiannis 6.12.75+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.75-1+rpt1 (2026-03-11) aarch64 GNU/Linux\n"
+          },
+          "llama_servers": {
+            "command": [
+              "pgrep",
+              "-a",
+              "-x",
+              "llama-server"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:26:26+00:00",
+            "returncode": 1,
+            "started_utc": "2026-11-29T08:26:26+00:00",
+            "stderr": "",
+            "stdout": "",
+            "stdout_unfiltered": ""
+          },
+          "lscpu": {
+            "command": [
+              "lscpu"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:26:26+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:26:26+00:00",
+            "stderr": "",
+            "stdout": "Architecture:                            aarch64\nCPU op-mode(s):                          32-bit, 64-bit\nByte Order:                              Little Endian\nCPU(s):                                  4\nOn-line CPU(s) list:                     0-3\nVendor ID:                               ARM\nModel name:                              Cortex-A76\nModel:                                   1\nThread(s) per core:                      1\nCore(s) per cluster:                     4\nSocket(s):                               -\nCluster(s):                              1\nStepping:                                r4p1\nCPU(s) scaling MHz:                      75%\nCPU max MHz:                             2400.0000\nCPU min MHz:                             1500.0000\nBogoMIPS:                                108.00\nFlags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp\nL1d cache:                               256 KiB (4 instances)\nL1i cache:                               256 KiB (4 instances)\nL2 cache:                                2 MiB (4 instances)\nL3 cache:                                2 MiB (1 instance)\nNUMA node(s):                            8\nNUMA node0 CPU(s):                       0-3\nNUMA node1 CPU(s):                       0-3\nNUMA node2 CPU(s):                       0-3\nNUMA node3 CPU(s):                       0-3\nNUMA node4 CPU(s):                       0-3\nNUMA node5 CPU(s):                       0-3\nNUMA node6 CPU(s):                       0-3\nNUMA node7 CPU(s):                       0-3\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; CSV2, BHB\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n"
+          },
+          "memory": {
+            "command": [
+              "free",
+              "--bytes"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:26:26+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:26:26+00:00",
+            "stderr": "",
+            "stdout": "               total        used        free      shared  buff/cache   available\nMem:      8450408448   972750848  2395504640   194936832  5368610816  7477657600\nSwap:     2147467264           0  2147467264\n"
+          },
+          "process_affinity": {
+            "command": [
+              "taskset",
+              "--pid",
+              "--cpu-list",
+              "1326347"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:26:26+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:26:26+00:00",
+            "stderr": "",
+            "stdout": "pid 1326347's current affinity list: 0-3\n"
+          },
+          "swap": {
+            "command": [
+              "swapon",
+              "--show",
+              "--bytes",
+              "--output-all"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:26:26+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:26:26+00:00",
+            "stderr": "",
+            "stdout": "NAME       TYPE            SIZE USED PRIO UUID LABEL\n/dev/zram0 partition 2147467264    0  100      \n"
+          },
+          "swap_configuration": {
+            "command": [
+              "swapon",
+              "--show=NAME,TYPE,SIZE,PRIO",
+              "--bytes",
+              "--noheadings"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:26:26+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:26:26+00:00",
+            "stderr": "",
+            "stdout": "/dev/zram0 partition 2147467264 100\n"
+          },
+          "swap_used_bytes": {
+            "command": [
+              "swapon",
+              "--show=USED",
+              "--bytes",
+              "--noheadings"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:26:26+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:26:26+00:00",
+            "stderr": "",
+            "stdout": "0\n"
+          },
+          "system_load": {
+            "command": [
+              "uptime"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:26:26+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:26:26+00:00",
+            "stderr": "",
+            "stdout": " 03:26:26 up 8 days,  8:51,  4 users,  load average: 4.31, 4.04, 3.96\n"
+          },
+          "temperature": {
+            "command": [
+              "vcgencmd",
+              "measure_temp"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:26:26+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:26:26+00:00",
+            "stderr": "",
+            "stdout": "temp=64.2'C\n"
+          },
+          "throttling": {
+            "command": [
+              "vcgencmd",
+              "get_throttled"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:26:26+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:26:26+00:00",
+            "stderr": "",
+            "stdout": "throttled=0x0\n"
+          },
+          "v3d_clock": {
+            "command": [
+              "vcgencmd",
+              "measure_clock",
+              "v3d"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:26:26+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:26:26+00:00",
+            "stderr": "",
+            "stdout": "frequency(0)=653339328\n"
+          },
+          "vmstat": {
+            "command": [
+              "cat",
+              "/proc/vmstat"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:26:26+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:26:26+00:00",
+            "stderr": "",
+            "stdout": "nr_free_pages 146158\nnr_zone_inactive_anon 487\nnr_zone_active_anon 36801\nnr_zone_inactive_file 231079\nnr_zone_active_file 75881\nnr_zone_unevictable 646\nnr_zone_write_pending 18\nnr_mlock 0\nnr_bounce 0\nnr_zspages 3\nnr_free_cma 14\nnuma_hit 316432554\nnuma_miss 75\nnuma_foreign 75\nnuma_interleave 315183313\nnuma_local 41467472\nnuma_other 274965168\nnr_inactive_anon 487\nnr_active_anon 36801\nnr_inactive_file 231079\nnr_active_file 75881\nnr_unevictable 646\nnr_slab_reclaimable 8851\nnr_slab_unreclaimable 3745\nnr_isolated_anon 0\nnr_isolated_file 0\nworkingset_nodes 28\nworkingset_refault_anon 0\nworkingset_refault_file 34\nworkingset_activate_anon 0\nworkingset_activate_file 34\nworkingset_restore_anon 0\nworkingset_restore_file 11\nworkingset_nodereclaim 0\nnr_anon_pages 26151\nnr_mapped 31365\nnr_file_pages 318823\nnr_dirty 18\nnr_writeback 0\nnr_writeback_temp 0\nnr_shmem 11897\nnr_shmem_hugepages 0\nnr_shmem_pmdmapped 0\nnr_file_hugepages 0\nnr_file_pmdmapped 0\nnr_anon_transparent_hugepages 0\nnr_vmscan_write 0\nnr_vmscan_immediate_reclaim 0\nnr_dirtied 206013\nnr_written 199061\nnr_throttled_written 0\nnr_kernel_misc_reclaimable 0\nnr_foll_pin_acquired 22\nnr_foll_pin_released 22\nnr_kernel_stack 6128\nnr_page_table_pages 703\nnr_sec_page_table_pages 9\nnr_iommu_pages 9\nnr_swapcached 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\nnr_dirty_threshold 90192\nnr_dirty_background_threshold 45096\nnr_memmap_pages 0\nnr_memmap_boot_pages 2048\npgpgin 4311566\npgpgout 2990065\npswpin 0\npswpout 0\npgalloc_dma 157545111\npgalloc_dma32 0\npgalloc_normal 158910586\npgalloc_movable 0\nallocstall_dma 0\nallocstall_dma32 0\nallocstall_normal 0\nallocstall_movable 0\npgskip_dma 0\npgskip_dma32 0\npgskip_normal 0\npgskip_movable 0\npgfree 317041067\npgactivate 293\npgdeactivate 0\npglazyfree 0\npgfault 926475238\npgmajfault 5774\npglazyfreed 0\npgrefill 33943\npgreuse 13992094\npgsteal_kswapd 8200\npgsteal_direct 0\npgsteal_khugepaged 0\npgscan_kswapd 8612\npgscan_direct 0\npgscan_khugepaged 0\npgscan_direct_throttle 0\npgscan_anon 0\npgscan_file 8612\npgsteal_anon 0\npgsteal_file 8200\nzone_reclaim_success 0\nzone_reclaim_failed 0\npginodesteal 0\nslabs_scanned 61462\nkswapd_inodesteal 10\nkswapd_low_wmark_hit_quickly 4\nkswapd_high_wmark_hit_quickly 1\npageoutrun 36\npgrotated 1\ndrop_pagecache 0\ndrop_slab 0\noom_kill 0\npgmigrate_success 193835\npgmigrate_fail 212543\nthp_migration_success 0\nthp_migration_fail 0\nthp_migration_split 0\ncompact_migrate_scanned 2952882\ncompact_free_scanned 11318041\ncompact_isolated 1017340\ncompact_stall 0\ncompact_fail 0\ncompact_success 0\ncompact_daemon_wake 15\ncompact_daemon_migrate_scanned 2952882\ncompact_daemon_free_scanned 11318041\ncma_alloc_success 9\ncma_alloc_fail 0\nunevictable_pgs_culled 82539\nunevictable_pgs_scanned 78191\nunevictable_pgs_rescued 78199\nunevictable_pgs_mlocked 8\nunevictable_pgs_munlocked 8\nunevictable_pgs_cleared 0\nunevictable_pgs_stranded 0\nswap_ra 0\nswap_ra_hit 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nnr_unstable 0\n"
+          },
+          "zram": {
+            "command": [
+              "zramctl",
+              "--output-all",
+              "--bytes"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:26:26+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:26:26+00:00",
+            "stderr": "",
+            "stdout": "NAME         DISKSIZE  DATA COMPR ALGORITHM STREAMS ZERO-PAGES TOTAL MEM-LIMIT MEM-USED MIGRATED COMP-RATIO MOUNTPOINT\n/dev/zram0 2147483648 16384    69 zstd            4          0 49152         0    49152        0     0.3333 [SWAP]\n"
+          }
+        },
+        "cpu_frequency": [
+          {
+            "current_khz": "2200000",
+            "governor": "ondemand",
+            "maximum_khz": "2400000",
+            "minimum_khz": "1500000",
+            "policy": "policy0"
+          }
+        ],
+        "machine": "aarch64",
+        "platform": "Linux-6.12.75+rpt-rpi-2712-aarch64-with-glibc2.41",
+        "thermal_zones": [
+          {
+            "millidegrees_c": 63900,
+            "type": "cpu-thermal",
+            "zone": "thermal_zone0"
+          }
+        ]
+      },
+      "environment_before": {
+        "captured_utc": "2026-11-29T08:10:31+00:00",
+        "commands": {
+          "accelerator_workloads": {
+            "command": [
+              "pgrep",
+              "-af",
+              "llama-(server|bench|perplexity)|qpu-model-quality|qpu_.*(bench|smoke)|record_smolvla|smolvla.*(benchmark|quality|replay)"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:31+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:31+00:00",
+            "stderr": "",
+            "stdout": "",
+            "stdout_unfiltered": "1326346 /bin/bash -c .venv/bin/python -u scripts/run_rebuttal_diagnostics.py --output benchmark_runs/20261129-pmic-thermal/m257-control --timeout 2400 -- .venv/bin/python -u scripts/run_llama_pmic_thermal.py --server build/artifact-llama-clean/build/bin/llama-server --plugin build/artifact-native-safe/llama-qpu-runtime/libggml-qpu-inline.so --integration build/artifact-native-safe/llama-qpu-runtime --model /home/yiannis/side/models/gemma-4-E2B-qat-it-GGUF/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf --output benchmark_runs/20261129-pmic-thermal/sustained-m257 --suffix-tokens 256 --pairs 1 --warmup-seconds 120 --measure-seconds 300 --idle-seconds 30 --interval 0.5 --skip-preflight --skip-pilot --pilot-record benchmark_runs/20261129-pmic-thermal/pilot/campaign.json > benchmark_runs/20261129-pmic-thermal/m257.log 2>&1\n1326347 .venv/bin/python -u scripts/run_rebuttal_diagnostics.py --output benchmark_runs/20261129-pmic-thermal/m257-control --timeout 2400 -- .venv/bin/python -u scripts/run_llama_pmic_thermal.py --server build/artifact-llama-clean/build/bin/llama-server --plugin build/artifact-native-safe/llama-qpu-runtime/libggml-qpu-inline.so --integration build/artifact-native-safe/llama-qpu-runtime --model /home/yiannis/side/models/gemma-4-E2B-qat-it-GGUF/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf --output benchmark_runs/20261129-pmic-thermal/sustained-m257 --suffix-tokens 256 --pairs 1 --warmup-seconds 120 --measure-seconds 300 --idle-seconds 30 --interval 0.5 --skip-preflight --skip-pilot --pilot-record benchmark_runs/20261129-pmic-thermal/pilot/campaign.json\n"
+          },
+          "cpu_clock": {
+            "command": [
+              "vcgencmd",
+              "measure_clock",
+              "arm"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:31+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:31+00:00",
+            "stderr": "",
+            "stdout": "frequency(0)=2400033792\n"
+          },
+          "firmware": {
+            "command": [
+              "vcgencmd",
+              "version"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:31+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:31+00:00",
+            "stderr": "",
+            "stdout": "2026/01/21 13:38:47 \nCopyright (c) 2012 Broadcom\nversion ab8a9dde (release) (embedded)\n"
+          },
+          "kernel": {
+            "command": [
+              "uname",
+              "-a"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:31+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:31+00:00",
+            "stderr": "",
+            "stdout": "Linux yiannis 6.12.75+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.75-1+rpt1 (2026-03-11) aarch64 GNU/Linux\n"
+          },
+          "llama_servers": {
+            "command": [
+              "pgrep",
+              "-a",
+              "-x",
+              "llama-server"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:31+00:00",
+            "returncode": 1,
+            "started_utc": "2026-11-29T08:10:31+00:00",
+            "stderr": "",
+            "stdout": "",
+            "stdout_unfiltered": ""
+          },
+          "lscpu": {
+            "command": [
+              "lscpu"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:31+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:31+00:00",
+            "stderr": "",
+            "stdout": "Architecture:                            aarch64\nCPU op-mode(s):                          32-bit, 64-bit\nByte Order:                              Little Endian\nCPU(s):                                  4\nOn-line CPU(s) list:                     0-3\nVendor ID:                               ARM\nModel name:                              Cortex-A76\nModel:                                   1\nThread(s) per core:                      1\nCore(s) per cluster:                     4\nSocket(s):                               -\nCluster(s):                              1\nStepping:                                r4p1\nCPU(s) scaling MHz:                      100%\nCPU max MHz:                             2400.0000\nCPU min MHz:                             1500.0000\nBogoMIPS:                                108.00\nFlags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp\nL1d cache:                               256 KiB (4 instances)\nL1i cache:                               256 KiB (4 instances)\nL2 cache:                                2 MiB (4 instances)\nL3 cache:                                2 MiB (1 instance)\nNUMA node(s):                            8\nNUMA node0 CPU(s):                       0-3\nNUMA node1 CPU(s):                       0-3\nNUMA node2 CPU(s):                       0-3\nNUMA node3 CPU(s):                       0-3\nNUMA node4 CPU(s):                       0-3\nNUMA node5 CPU(s):                       0-3\nNUMA node6 CPU(s):                       0-3\nNUMA node7 CPU(s):                       0-3\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; CSV2, BHB\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n"
+          },
+          "memory": {
+            "command": [
+              "free",
+              "--bytes"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:31+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:31+00:00",
+            "stderr": "",
+            "stdout": "               total        used        free      shared  buff/cache   available\nMem:      8450408448   928006144  2442838016   186040320  5357109248  7522402304\nSwap:              0           0           0\n"
+          },
+          "process_affinity": {
+            "command": [
+              "taskset",
+              "--pid",
+              "--cpu-list",
+              "1326347"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:31+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:31+00:00",
+            "stderr": "",
+            "stdout": "pid 1326347's current affinity list: 0-3\n"
+          },
+          "swap": {
+            "command": [
+              "swapon",
+              "--show",
+              "--bytes",
+              "--output-all"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:31+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:31+00:00",
+            "stderr": "",
+            "stdout": ""
+          },
+          "swap_configuration": {
+            "command": [
+              "swapon",
+              "--show=NAME,TYPE,SIZE,PRIO",
+              "--bytes",
+              "--noheadings"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:31+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:31+00:00",
+            "stderr": "",
+            "stdout": ""
+          },
+          "swap_used_bytes": {
+            "command": [
+              "swapon",
+              "--show=USED",
+              "--bytes",
+              "--noheadings"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:31+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:31+00:00",
+            "stderr": "",
+            "stdout": ""
+          },
+          "system_load": {
+            "command": [
+              "uptime"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:31+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:31+00:00",
+            "stderr": "",
+            "stdout": " 03:10:31 up 8 days,  8:35,  4 users,  load average: 2.43, 3.92, 3.94\n"
+          },
+          "temperature": {
+            "command": [
+              "vcgencmd",
+              "measure_temp"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:31+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:31+00:00",
+            "stderr": "",
+            "stdout": "temp=53.2'C\n"
+          },
+          "throttling": {
+            "command": [
+              "vcgencmd",
+              "get_throttled"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:31+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:31+00:00",
+            "stderr": "",
+            "stdout": "throttled=0x0\n"
+          },
+          "v3d_clock": {
+            "command": [
+              "vcgencmd",
+              "measure_clock",
+              "v3d"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:31+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:31+00:00",
+            "stderr": "",
+            "stdout": "frequency(0)=960009536\n"
+          },
+          "vmstat": {
+            "command": [
+              "cat",
+              "/proc/vmstat"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:31+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:31+00:00",
+            "stderr": "",
+            "stdout": "nr_free_pages 149074\nnr_zone_inactive_anon 487\nnr_zone_active_anon 36335\nnr_zone_inactive_file 231141\nnr_zone_active_file 75669\nnr_zone_unevictable 646\nnr_zone_write_pending 74\nnr_mlock 0\nnr_bounce 0\nnr_zspages 3\nnr_free_cma 9\nnuma_hit 315566375\nnuma_miss 71\nnuma_foreign 71\nnuma_interleave 314323762\nnuma_local 41357398\nnuma_other 274209049\nnr_inactive_anon 487\nnr_active_anon 36335\nnr_inactive_file 231141\nnr_active_file 75669\nnr_unevictable 646\nnr_slab_reclaimable 8843\nnr_slab_unreclaimable 3731\nnr_isolated_anon 0\nnr_isolated_file 0\nworkingset_nodes 17\nworkingset_refault_anon 0\nworkingset_refault_file 32\nworkingset_activate_anon 0\nworkingset_activate_file 32\nworkingset_restore_anon 0\nworkingset_restore_file 10\nworkingset_nodereclaim 0\nnr_anon_pages 26153\nnr_mapped 31029\nnr_file_pages 318129\nnr_dirty 74\nnr_writeback 0\nnr_writeback_temp 0\nnr_shmem 11355\nnr_shmem_hugepages 0\nnr_shmem_pmdmapped 0\nnr_file_hugepages 0\nnr_file_pmdmapped 0\nnr_anon_transparent_hugepages 0\nnr_vmscan_write 0\nnr_vmscan_immediate_reclaim 0\nnr_dirtied 200081\nnr_written 193710\nnr_throttled_written 0\nnr_kernel_misc_reclaimable 0\nnr_foll_pin_acquired 22\nnr_foll_pin_released 22\nnr_kernel_stack 6320\nnr_page_table_pages 760\nnr_sec_page_table_pages 9\nnr_iommu_pages 9\nnr_swapcached 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\nnr_dirty_threshold 90745\nnr_dirty_background_threshold 45372\nnr_memmap_pages 0\nnr_memmap_boot_pages 2048\npgpgin 4308842\npgpgout 2926317\npswpin 0\npswpout 0\npgalloc_dma 157117930\npgalloc_dma32 0\npgalloc_normal 158471303\npgalloc_movable 0\nallocstall_dma 0\nallocstall_dma32 0\nallocstall_normal 0\nallocstall_movable 0\npgskip_dma 0\npgskip_dma32 0\npgskip_normal 0\npgskip_movable 0\npgfree 316115302\npgactivate 260\npgdeactivate 0\npglazyfree 0\npgfault 924639337\npgmajfault 5771\npglazyfreed 0\npgrefill 33771\npgreuse 13963006\npgsteal_kswapd 7785\npgsteal_direct 0\npgsteal_khugepaged 0\npgscan_kswapd 8164\npgscan_direct 0\npgscan_khugepaged 0\npgscan_direct_throttle 0\npgscan_anon 0\npgscan_file 8164\npgsteal_anon 0\npgsteal_file 7785\nzone_reclaim_success 0\nzone_reclaim_failed 0\npginodesteal 0\nslabs_scanned 61206\nkswapd_inodesteal 10\nkswapd_low_wmark_hit_quickly 4\nkswapd_high_wmark_hit_quickly 1\npageoutrun 33\npgrotated 1\ndrop_pagecache 0\ndrop_slab 0\noom_kill 0\npgmigrate_success 175988\npgmigrate_fail 167876\nthp_migration_success 0\nthp_migration_fail 0\nthp_migration_split 0\ncompact_migrate_scanned 2362243\ncompact_free_scanned 8511619\ncompact_isolated 847518\ncompact_stall 0\ncompact_fail 0\ncompact_success 0\ncompact_daemon_wake 13\ncompact_daemon_migrate_scanned 2362243\ncompact_daemon_free_scanned 8511619\ncma_alloc_success 9\ncma_alloc_fail 0\nunevictable_pgs_culled 69882\nunevictable_pgs_scanned 65534\nunevictable_pgs_rescued 65542\nunevictable_pgs_mlocked 8\nunevictable_pgs_munlocked 8\nunevictable_pgs_cleared 0\nunevictable_pgs_stranded 0\nswap_ra 0\nswap_ra_hit 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nnr_unstable 0\n"
+          },
+          "zram": {
+            "command": [
+              "zramctl",
+              "--output-all",
+              "--bytes"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:31+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:31+00:00",
+            "stderr": "",
+            "stdout": "NAME         DISKSIZE DATA COMPR ALGORITHM STREAMS ZERO-PAGES TOTAL MEM-LIMIT MEM-USED MIGRATED COMP-RATIO MOUNTPOINT\n/dev/zram0 2147483648    0     0 zstd            4          0     0         0        0        0        nan \n"
+          }
+        },
+        "cpu_frequency": [
+          {
+            "current_khz": "2400000",
+            "governor": "performance",
+            "maximum_khz": "2400000",
+            "minimum_khz": "1500000",
+            "policy": "policy0"
+          }
+        ],
+        "machine": "aarch64",
+        "platform": "Linux-6.12.75+rpt-rpi-2712-aarch64-with-glibc2.41",
+        "thermal_zones": [
+          {
+            "millidegrees_c": 52900,
+            "type": "cpu-thermal",
+            "zone": "thermal_zone0"
+          }
+        ]
+      },
+      "environment_original": {
+        "captured_utc": "2026-11-29T08:10:30+00:00",
+        "commands": {
+          "accelerator_workloads": {
+            "command": [
+              "pgrep",
+              "-af",
+              "llama-(server|bench|perplexity)|qpu-model-quality|qpu_.*(bench|smoke)|record_smolvla|smolvla.*(benchmark|quality|replay)"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:30+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:30+00:00",
+            "stderr": "",
+            "stdout": "",
+            "stdout_unfiltered": "1326346 /bin/bash -c .venv/bin/python -u scripts/run_rebuttal_diagnostics.py --output benchmark_runs/20261129-pmic-thermal/m257-control --timeout 2400 -- .venv/bin/python -u scripts/run_llama_pmic_thermal.py --server build/artifact-llama-clean/build/bin/llama-server --plugin build/artifact-native-safe/llama-qpu-runtime/libggml-qpu-inline.so --integration build/artifact-native-safe/llama-qpu-runtime --model /home/yiannis/side/models/gemma-4-E2B-qat-it-GGUF/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf --output benchmark_runs/20261129-pmic-thermal/sustained-m257 --suffix-tokens 256 --pairs 1 --warmup-seconds 120 --measure-seconds 300 --idle-seconds 30 --interval 0.5 --skip-preflight --skip-pilot --pilot-record benchmark_runs/20261129-pmic-thermal/pilot/campaign.json > benchmark_runs/20261129-pmic-thermal/m257.log 2>&1\n1326347 .venv/bin/python -u scripts/run_rebuttal_diagnostics.py --output benchmark_runs/20261129-pmic-thermal/m257-control --timeout 2400 -- .venv/bin/python -u scripts/run_llama_pmic_thermal.py --server build/artifact-llama-clean/build/bin/llama-server --plugin build/artifact-native-safe/llama-qpu-runtime/libggml-qpu-inline.so --integration build/artifact-native-safe/llama-qpu-runtime --model /home/yiannis/side/models/gemma-4-E2B-qat-it-GGUF/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf --output benchmark_runs/20261129-pmic-thermal/sustained-m257 --suffix-tokens 256 --pairs 1 --warmup-seconds 120 --measure-seconds 300 --idle-seconds 30 --interval 0.5 --skip-preflight --skip-pilot --pilot-record benchmark_runs/20261129-pmic-thermal/pilot/campaign.json\n"
+          },
+          "cpu_clock": {
+            "command": [
+              "vcgencmd",
+              "measure_clock",
+              "arm"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:30+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:30+00:00",
+            "stderr": "",
+            "stdout": "frequency(0)=2400020480\n"
+          },
+          "firmware": {
+            "command": [
+              "vcgencmd",
+              "version"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:30+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:30+00:00",
+            "stderr": "",
+            "stdout": "2026/01/21 13:38:47 \nCopyright (c) 2012 Broadcom\nversion ab8a9dde (release) (embedded)\n"
+          },
+          "kernel": {
+            "command": [
+              "uname",
+              "-a"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:30+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:30+00:00",
+            "stderr": "",
+            "stdout": "Linux yiannis 6.12.75+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.12.75-1+rpt1 (2026-03-11) aarch64 GNU/Linux\n"
+          },
+          "llama_servers": {
+            "command": [
+              "pgrep",
+              "-a",
+              "-x",
+              "llama-server"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:30+00:00",
+            "returncode": 1,
+            "started_utc": "2026-11-29T08:10:30+00:00",
+            "stderr": "",
+            "stdout": "",
+            "stdout_unfiltered": ""
+          },
+          "lscpu": {
+            "command": [
+              "lscpu"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:30+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:30+00:00",
+            "stderr": "",
+            "stdout": "Architecture:                            aarch64\nCPU op-mode(s):                          32-bit, 64-bit\nByte Order:                              Little Endian\nCPU(s):                                  4\nOn-line CPU(s) list:                     0-3\nVendor ID:                               ARM\nModel name:                              Cortex-A76\nModel:                                   1\nThread(s) per core:                      1\nCore(s) per cluster:                     4\nSocket(s):                               -\nCluster(s):                              1\nStepping:                                r4p1\nCPU(s) scaling MHz:                      100%\nCPU max MHz:                             2400.0000\nCPU min MHz:                             1500.0000\nBogoMIPS:                                108.00\nFlags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp\nL1d cache:                               256 KiB (4 instances)\nL1i cache:                               256 KiB (4 instances)\nL2 cache:                                2 MiB (4 instances)\nL3 cache:                                2 MiB (1 instance)\nNUMA node(s):                            8\nNUMA node0 CPU(s):                       0-3\nNUMA node1 CPU(s):                       0-3\nNUMA node2 CPU(s):                       0-3\nNUMA node3 CPU(s):                       0-3\nNUMA node4 CPU(s):                       0-3\nNUMA node5 CPU(s):                       0-3\nNUMA node6 CPU(s):                       0-3\nNUMA node7 CPU(s):                       0-3\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; CSV2, BHB\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n"
+          },
+          "memory": {
+            "command": [
+              "free",
+              "--bytes"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:30+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:30+00:00",
+            "stderr": "",
+            "stdout": "               total        used        free      shared  buff/cache   available\nMem:      8450408448   907411456  2463498240   186023936  5357060096  7542996992\nSwap:     2147467264           0  2147467264\n"
+          },
+          "process_affinity": {
+            "command": [
+              "taskset",
+              "--pid",
+              "--cpu-list",
+              "1326347"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:30+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:30+00:00",
+            "stderr": "",
+            "stdout": "pid 1326347's current affinity list: 0-3\n"
+          },
+          "swap": {
+            "command": [
+              "swapon",
+              "--show",
+              "--bytes",
+              "--output-all"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:30+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:30+00:00",
+            "stderr": "",
+            "stdout": "NAME       TYPE            SIZE USED PRIO UUID LABEL\n/dev/zram0 partition 2147467264    0  100      \n"
+          },
+          "swap_configuration": {
+            "command": [
+              "swapon",
+              "--show=NAME,TYPE,SIZE,PRIO",
+              "--bytes",
+              "--noheadings"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:30+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:30+00:00",
+            "stderr": "",
+            "stdout": "/dev/zram0 partition 2147467264 100\n"
+          },
+          "swap_used_bytes": {
+            "command": [
+              "swapon",
+              "--show=USED",
+              "--bytes",
+              "--noheadings"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:30+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:30+00:00",
+            "stderr": "",
+            "stdout": "0\n"
+          },
+          "system_load": {
+            "command": [
+              "uptime"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:30+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:30+00:00",
+            "stderr": "",
+            "stdout": " 03:10:30 up 8 days,  8:35,  4 users,  load average: 2.43, 3.92, 3.94\n"
+          },
+          "temperature": {
+            "command": [
+              "vcgencmd",
+              "measure_temp"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:30+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:30+00:00",
+            "stderr": "",
+            "stdout": "temp=51.6'C\n"
+          },
+          "throttling": {
+            "command": [
+              "vcgencmd",
+              "get_throttled"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:30+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:30+00:00",
+            "stderr": "",
+            "stdout": "throttled=0x0\n"
+          },
+          "v3d_clock": {
+            "command": [
+              "vcgencmd",
+              "measure_clock",
+              "v3d"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:30+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:30+00:00",
+            "stderr": "",
+            "stdout": "frequency(0)=857787200\n"
+          },
+          "vmstat": {
+            "command": [
+              "cat",
+              "/proc/vmstat"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:30+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:30+00:00",
+            "stderr": "",
+            "stdout": "nr_free_pages 150330\nnr_zone_inactive_anon 487\nnr_zone_active_anon 35904\nnr_zone_inactive_file 231139\nnr_zone_active_file 75667\nnr_zone_unevictable 646\nnr_zone_write_pending 70\nnr_mlock 0\nnr_bounce 0\nnr_zspages 3\nnr_free_cma 7\nnuma_hit 315557334\nnuma_miss 71\nnuma_foreign 71\nnuma_interleave 314314884\nnuma_local 41356202\nnuma_other 274201204\nnr_inactive_anon 487\nnr_active_anon 35904\nnr_inactive_file 231139\nnr_active_file 75667\nnr_unevictable 646\nnr_slab_reclaimable 8843\nnr_slab_unreclaimable 3719\nnr_isolated_anon 0\nnr_isolated_file 0\nworkingset_nodes 17\nworkingset_refault_anon 0\nworkingset_refault_file 32\nworkingset_activate_anon 0\nworkingset_activate_file 32\nworkingset_restore_anon 0\nworkingset_restore_file 10\nworkingset_nodereclaim 0\nnr_anon_pages 25725\nnr_mapped 30857\nnr_file_pages 318126\nnr_dirty 70\nnr_writeback 0\nnr_writeback_temp 0\nnr_shmem 11354\nnr_shmem_hugepages 0\nnr_shmem_pmdmapped 0\nnr_file_hugepages 0\nnr_file_pmdmapped 0\nnr_anon_transparent_hugepages 0\nnr_vmscan_write 0\nnr_vmscan_immediate_reclaim 0\nnr_dirtied 200077\nnr_written 193710\nnr_throttled_written 0\nnr_kernel_misc_reclaimable 0\nnr_foll_pin_acquired 22\nnr_foll_pin_released 22\nnr_kernel_stack 6224\nnr_page_table_pages 716\nnr_sec_page_table_pages 9\nnr_iommu_pages 9\nnr_swapcached 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\nnr_dirty_threshold 90996\nnr_dirty_background_threshold 45498\nnr_memmap_pages 0\nnr_memmap_boot_pages 2048\npgpgin 4307994\npgpgout 2926317\npswpin 0\npswpout 0\npgalloc_dma 157113624\npgalloc_dma32 0\npgalloc_normal 158466553\npgalloc_movable 0\nallocstall_dma 0\nallocstall_dma32 0\nallocstall_normal 0\nallocstall_movable 0\npgskip_dma 0\npgskip_dma32 0\npgskip_normal 0\npgskip_movable 0\npgfree 316106357\npgactivate 260\npgdeactivate 0\npglazyfree 0\npgfault 924623998\npgmajfault 5771\npglazyfreed 0\npgrefill 33771\npgreuse 13961529\npgsteal_kswapd 7785\npgsteal_direct 0\npgsteal_khugepaged 0\npgscan_kswapd 8164\npgscan_direct 0\npgscan_khugepaged 0\npgscan_direct_throttle 0\npgscan_anon 0\npgscan_file 8164\npgsteal_anon 0\npgsteal_file 7785\nzone_reclaim_success 0\nzone_reclaim_failed 0\npginodesteal 0\nslabs_scanned 61206\nkswapd_inodesteal 10\nkswapd_low_wmark_hit_quickly 4\nkswapd_high_wmark_hit_quickly 1\npageoutrun 33\npgrotated 1\ndrop_pagecache 0\ndrop_slab 0\noom_kill 0\npgmigrate_success 175988\npgmigrate_fail 167876\nthp_migration_success 0\nthp_migration_fail 0\nthp_migration_split 0\ncompact_migrate_scanned 2362243\ncompact_free_scanned 8511619\ncompact_isolated 847518\ncompact_stall 0\ncompact_fail 0\ncompact_success 0\ncompact_daemon_wake 13\ncompact_daemon_migrate_scanned 2362243\ncompact_daemon_free_scanned 8511619\ncma_alloc_success 9\ncma_alloc_fail 0\nunevictable_pgs_culled 69882\nunevictable_pgs_scanned 65534\nunevictable_pgs_rescued 65542\nunevictable_pgs_mlocked 8\nunevictable_pgs_munlocked 8\nunevictable_pgs_cleared 0\nunevictable_pgs_stranded 0\nswap_ra 0\nswap_ra_hit 0\nswpin_zero 0\nswpout_zero 0\nzswpin 0\nzswpout 0\nzswpwb 0\nnr_unstable 0\n"
+          },
+          "zram": {
+            "command": [
+              "zramctl",
+              "--output-all",
+              "--bytes"
+            ],
+            "cwd": null,
+            "finished_utc": "2026-11-29T08:10:30+00:00",
+            "returncode": 0,
+            "started_utc": "2026-11-29T08:10:30+00:00",
+            "stderr": "",
+            "stdout": "NAME         DISKSIZE  DATA COMPR ALGORITHM STREAMS ZERO-PAGES TOTAL MEM-LIMIT MEM-USED MIGRATED COMP-RATIO MOUNTPOINT\n/dev/zram0 2147483648 16384    69 zstd            4          0 49152         0    49152        0     0.3333 [SWAP]\n"
+          }
+        },
+        "cpu_frequency": [
+          {
+            "current_khz": "2000000",
+            "governor": "ondemand",
+            "maximum_khz": "2400000",
+            "minimum_khz": "1500000",
+            "policy": "policy0"
+          }
+        ],
+        "machine": "aarch64",
+        "platform": "Linux-6.12.75+rpt-rpi-2712-aarch64-with-glibc2.41",
+        "thermal_zones": [
+          {
+            "millidegrees_c": 51800,
+            "type": "cpu-thermal",
+            "zone": "thermal_zone0"
+          }
+        ]
+      },
+      "finished_utc": "2026-11-29T08:26:26+00:00",
+      "kernel_error_lines": [],
+      "mmu_logging": {
+        "during": "Y",
+        "original": "N",
+        "path": "/sys/module/v3d/parameters/debug_mmu",
+        "restored": true,
+        "verified": true
+      },
+      "result": {
+        "invalid_reason": null,
+        "kernel": "",
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "2026-11-29T08:10:34+00:00 starting sustained pair=0 mode=qpu\n2026-11-29T08:13:50+00:00 pair=0 mode=qpu measured_requests=5 temperature=74.35\n2026-11-29T08:14:20+00:00 pair=0 mode=qpu measured_requests=10 temperature=71.6\n2026-11-29T08:14:50+00:00 pair=0 mode=qpu measured_requests=15 temperature=74.35\n2026-11-29T08:15:21+00:00 pair=0 mode=qpu measured_requests=20 temperature=72.15\n2026-11-29T08:15:51+00:00 pair=0 mode=qpu measured_requests=25 temperature=72.15\n2026-11-29T08:16:21+00:00 pair=0 mode=qpu measured_requests=30 temperature=74.9\n2026-11-29T08:16:52+00:00 pair=0 mode=qpu measured_requests=35 temperature=73.8\n2026-11-29T08:17:22+00:00 pair=0 mode=qpu measured_requests=40 temperature=73.8\n2026-11-29T08:17:53+00:00 pair=0 mode=qpu measured_requests=45 temperature=71.6\n2026-11-29T08:18:23+00:00 pair=0 mode=qpu measured_requests=50 temperature=74.35\n2026-11-29T08:18:24+00:00 starting sustained pair=0 mode=cpu\n2026-11-29T08:21:53+00:00 pair=0 mode=cpu measured_requests=5 temperature=72.7\n2026-11-29T08:22:24+00:00 pair=0 mode=cpu measured_requests=10 temperature=73.25\n2026-11-29T08:22:55+00:00 pair=0 mode=cpu measured_requests=15 temperature=72.15\n2026-11-29T08:23:26+00:00 pair=0 mode=cpu measured_requests=20 temperature=70.5\n2026-11-29T08:23:56+00:00 pair=0 mode=cpu measured_requests=25 temperature=73.8\n2026-11-29T08:24:27+00:00 pair=0 mode=cpu measured_requests=30 temperature=71.6\n2026-11-29T08:24:58+00:00 pair=0 mode=cpu measured_requests=35 temperature=73.25\n2026-11-29T08:25:29+00:00 pair=0 mode=cpu measured_requests=40 temperature=76.0\n2026-11-29T08:26:00+00:00 pair=0 mode=cpu measured_requests=45 temperature=71.05\n",
+        "undervoltage_event_count": 0
+      },
+      "retained_for_latency": true,
+      "started_utc": "2026-11-29T08:10:30+00:00"
+    }
+  },
+  "validation": {
+    "pytest": "6 passed",
+    "ruff_check": "passed",
+    "format": "passed",
+    "diff_check": "passed"
+  },
+  "publication": "local author-run evidence; not independently evaluated or anonymized; raw records contain original filesystem paths"
+}

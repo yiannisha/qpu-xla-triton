@@ -4,8 +4,9 @@ Prepared 26 November 2026 from the latest verified `main`,
 `4cefb8689a4792fef76ddea29909b9291bebb753`. This is the complete working
 recap, not the response to paste into HotCRP. It consolidates the October
 rebuttal experiments and the subsequent November artifact, manuscript and
-hardware-correction work. Preparing this recap did not run another hardware
-campaign or change historical measurements.
+hardware-correction work. Its original preparation ran no additional hardware.
+Updated 29 November with the new monitored-PMIC-rail/thermal campaign below;
+historical measurements remain unchanged.
 
 ## Current conclusions
 
@@ -30,7 +31,9 @@ campaign or change historical measurements.
   MMU faults with repeated fault logging verified. This does not resolve every
   historical SmolVLA/depthwise hang or establish sustained reliability.
 - SmolVLA misses its predefined FP32 output gates; W8A8 ResNet loses accuracy.
-  Energy, robot success and complete production VLA latency remain unmeasured.
+  Whole-board/input energy, robot success and complete production VLA latency
+  remain unmeasured. The 29 November addendum below records new monitored-PMIC-rail
+  estimates and bounded thermal observations.
 - Source, bibliography, artifact appendix and a local manuscript review draft
   are now integrated. A public archival deposit, anonymous-package upload,
   manuscript submission and independent artifact/badge evaluation are not
@@ -40,6 +43,7 @@ campaign or change historical measurements.
 
 | Evidence | Purpose |
 |---|---|
+| [29 November power/thermal report](experiment_logs/20261129-pmic-thermal/REPORT.md) | New bounded sustained-load temperatures and monitored-rail power/energy estimates; not whole-board energy |
 | [BUG_FIX_RESULTS.md](BUG_FIX_RESULTS.md) | Corrected September FFN baseline, stride repair, headline timings and exclusions |
 | [October TODO 1/2 report](experiment_logs/20261028-rebuttal/TODO1-2-REPORT.md) | FFN shares, timestamps, full split grid, numerical outcomes and MMU qualifications |
 | [October TODO 3–9 report](experiment_logs/20261028-rebuttal/REPORT.md) | Mechanism ablations, MTP, convolution, fused CPU control, whole ResNet and audits |
@@ -471,12 +475,12 @@ suggestions. The tables below are a coverage ledger, not a <1000-word final repl
 | Q1: convolution costs/optimizations | TODO 5 measures preparation/QPU/output terms for pointwise and dense 3x3; preparation dominates. Preserve the historical 0.13x/0.064x/0.012x slowdowns as distinct campaigns. Pointwise avoids window duplication but remains GEMM-backed; dense 3x3 materializes windows. New depthwise attempts reset/fail and are rejected. Direct/spatial remedies remain prospective. |
 | Q2(a): FFN share | TODO 1 gives CPU-only shares 67.69%/66.51%, the two width-class component tables and actual finish timestamps. CPU completion dominates the integrated path. Keep its instrumentation and MMU qualifications. |
 | Q2(b): model/prompt/cache sensitivity | One Gemma configuration, M=129/257, and the specified 512-prefix/128-suffix request are evaluated. Latest intervals differ by shape/campaign. No broad model, cache-size or long-generation sensitivity study was added. |
-| Q3: energy | No energy measurement; latency does not establish savings. |
+| Q3: energy | Earlier campaigns measured no energy. The 29 November addendum adds monitored-rail estimates, without demonstrating energy savings or measuring whole-board/input energy. |
 | Q4: useful workloads/placement | Exact validated operation/shape/layout/representation/partition/revision records govern eligibility; unmatched cases use CPU. Selected projections/stages benefit; evaluated convolution, attention and small native nodes often favor CPU. The new screen establishes no promoted policy or unseen-shape predictor. |
 | C1: Practical value | Evidence is a working native integration, complete-boundary measurements and identified limits, with modest cached-request benefit; it is not general QPU superiority. |
 | C2: ResNet accuracy | Retain historical W8A8 top-1 loss 0.92 percentage points, interval [-1.44,-0.38], and top-5 loss 0.86 points. FP32 preserves the evaluated 5000 decisions. The new one-input timing does not change those accuracy results. |
 | C3: reliability | Numerical passes did not catch the native GEMM overreads; November traces/fixes address those tested faults. Depthwise/SmolVLA failures remain unresolved; software recovery is not driver-hang recovery. |
-| S1: thermals | Start-temperature/throttling guards are recorded and restored; no sustained thermal or energy study was performed. |
+| S1: thermals | Earlier campaigns used start-temperature/throttling guards only. The 29 November addendum adds bounded sustained-load thermal traces under automatic fan control; ambient temperature is unmeasured. |
 
 ### Reviewer 2 (B)
 
@@ -536,7 +540,7 @@ can attest completed finite outputs/dispatches without a quality-gate pass.
 
 Static SmolVLA projected RSS is 3.259 GiB FP32 versus 1.989 GiB W8A8, about
 39% less. These are planner estimates, not measured peak memory or latency.
-No energy savings, sustained thermal behavior, closed-loop robot success,
+The earlier campaigns establish no energy savings, sustained thermal behavior, closed-loop robot success,
 production VLA latency, broad model/cache sensitivity or long-generation
 quality is established. Public INT16 still widens to validated INT32; packed
 INT16 assembly remains quarantined, and `smul24` retains its signed-24-bit
@@ -590,3 +594,97 @@ rather than treated as an accepted default path. Hardware stages run
 sequentially on an idle, reliably powered board. Record every failed,
 inconclusive and successful attempt. Do not rerun merely to obtain a favorable
 interval or transfer old calibration eligibility to a new kernel identity.
+
+## 29 November addendum: monitored-rail power, energy and bounded thermals
+
+This is a new author-run diagnostic requested after the original recap. It
+addresses R1Q3 (energy) and R1S1 (thermals) within the available instrumentation.
+It is separate from the October TODO campaign and November uninstrumented
+latency confirmation. It changes neither their samples nor placement eligibility.
+See the [report](experiment_logs/20261129-pmic-thermal/REPORT.md),
+[machine-readable summary](experiment_logs/20261129-pmic-thermal/summary.json),
+[protocol/reproduction commands](experiment_logs/20261129-pmic-thermal/METHOD.md)
+and [thermal/power plot](experiment_logs/20261129-pmic-thermal/thermal-rail-power.pdf).
+
+The Raspberry Pi's PMIC exposes paired output-rail current/voltage readings.
+We summed their products and trapezoid-integrated timestamped samples at nominal
+2 Hz, with interpolation at request boundaries and coverage/gap checks. These
+are **uncalibrated monitored-rail estimates**, not input, whole-board or wall
+power. EXT5V is voltage-only; no input-current measurement was invented.
+Direct-5V/fan/USB loads and regulator losses are outside this sum. No external
+power meter or ambient thermometer was connected. Sensor calibration and
+systematic measurement error were not independently determined.
+
+The primary study uses the corrected November binaries/model, four CPU threads,
+one-eighth QPU channel split, three randomized process pairs, a resident
+512-token prefix and repeated identical 128-token suffix requests with one
+greedy output token. Before each request, prefix restoration prevents silent
+suffix-cache reuse. Each fresh server has 30 seconds of resident idle, at least
+120 seconds of repeated-request warmup and at least 300 seconds of measurement.
+All three mandatory preflights passed, including the six full-vocabulary cases.
+Every hybrid request validates M=129, 35 islands, 140 dispatches and zero fallback;
+retained greedy output identities match across placements.
+
+| M=129 primary metric | CPU_REPACK | CPU–QPU |
+|---|---:|---:|
+| Median process-mean request latency | 3172.505 ms | 3080.388 ms |
+| Median request-window monitored-rail power | 7.864 W | 8.087 W |
+| Median integrated monitored-rail energy per request | 24.899 J | 25.085 J |
+| Median service-window monitored-rail energy per request | 27.383 J | 27.577 J |
+
+There are 521 measured requests: 258 CPU and 263 hybrid. The latter account for
+36,820 measured-window QPU dispatches. The request-latency ratio is 1.02990
+(2.90% lower candidate latency), with paired process-block bootstrap interval
+[1.02103, 1.03127]. The CPU/candidate rail-energy ratio is 0.99259, interval
+[0.98310, 1.00268]. **This study does not demonstrate energy savings**: the
+candidate's median estimate is slightly higher and the interval spans parity.
+The service-window energy ratio is 0.99294, interval [0.98140, 1.00080], with
+the same conclusion. Request energy excludes prefix restoration; service energy
+includes restoration and between-request bookkeeping. Per-process aggregation
+precedes bootstrapping; repeated requests are not independent statistical units.
+Three process pairs provide exploratory evidence, not a precise population or
+sensor-accuracy bound.
+
+The warmup-inclusive primary peak is 77.10 C. All recorded throttle codes are
+zero, with no new sticky voltage/throttle flags or observed GPU/MMU errors.
+Repeated MMU logging was enabled and verified. Four of six blocks meet the
+predeclared late-plateau criterion (last-180-second slope magnitude <=0.2 C/min
+and three last-minute means within 1 C). Pair 2 CPU and hybrid slopes are
+-0.258 and -0.237 C/min, so those blocks fail the criterion and remain retained.
+No block was extended or rerun to force a plateau. Automatic fan control was
+unchanged: primary CPU mean fan speeds are approximately 7841–8059 RPM versus
+8439–8573 RPM for hybrid, so similar temperature is not evidence of equivalent
+cooling demand. These are bounded observations under this cooler/policy, not
+ambient-controlled thermal characterization or proof of uninterrupted serving
+outside the observed duration.
+
+The alternating logger-on/off pilot is retained separately. CPU unlogged/logged
+latency ratio is 1.01263, while hybrid is 0.97986, showing percent-level observer
+perturbation/variation. The sampler consumes approximately 1.16–1.23% of one CPU
+core during primary blocks (about 0.3% of four-core capacity). No correction was
+subtracted from measured energy or latency. This campaign's instrumented latency
+must not replace the uninstrumented headline confirmation.
+
+For R1Q3, the supported answer is that monitored-rail measurements now exist but
+do not establish energy savings, and total-board/input energy remains unmeasured.
+For R1S1, bounded sustained-load traces now exist without observed throttling;
+fan policy, missing ambient measurement and unmet plateau criteria remain explicit.
+
+The supplemental M=257 check completes one fresh process pair with a 256-token
+suffix, the same prefix and controls, and 99 measured requests. CPU/hybrid mean
+request latency is 5806.583/5732.030 ms;
+monitored-rail power is 7.804/7.962 W;
+rail energy is 45.312/45.640 J/request.
+This descriptive pair has no confidence interval and demonstrates no energy
+saving. Both late-plateau criteria fail (CPU slope +0.377 C/min, hybrid -0.223
+C/min). Warmup-inclusive peaks are 77.10 C, throttle codes remain zero and
+7,000 measured-window QPU dispatches complete without fallback. CPU/hybrid
+retained output identities match for this input. The M=129 observer pilot is
+not a workload-matched M=257 overhead test. Across both studies, 620 measured
+requests and 43,820 measured-window QPU dispatches completed; numerical
+preflights and wrapper controls passed, with no observed kernel/MMU errors.
+
+The raw archive, source snapshots and provenance are retained with the report.
+The original `ondemand` CPU governor, 2 GiB zram swap (unused) and `debug_mmu=N`
+were restored afterward. New parser/integration tests pass (6 tests), changed
+Python files pass lint/format, and no unrelated inference kernel was changed.
